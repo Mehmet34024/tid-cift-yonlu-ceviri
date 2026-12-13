@@ -1,0 +1,66 @@
+{
+ "mimari": "gru",
+ "epoch": 40,
+ "pencere": 373,
+ "siniflar": [
+  "merhaba",
+  "gunaydin",
+  "tesekkur_ederim",
+  "ozur_dilerim",
+  "lutfen",
+  "evet",
+  "hayir",
+  "nasilsin",
+  "adim_isim",
+  "hasta",
+  "agri",
+  "doktor",
+  "isaret_yok"
+ ],
+ "A_kayit_bazli_gorulen_kisi": {
+  "dogruluk": 0.48,
+  "makro_f1": 0.369,
+  "top3": 0.78,
+  "sozluk_ifadeleri_dogruluk": 0.423,
+  "n": 100,
+  "sinif_basina_recall": {
+   "merhaba": 0.38,
+   "gunaydin": 0.25,
+   "tesekkur_ederim": 0.33,
+   "ozur_dilerim": 0.0,
+   "lutfen": 1.0,
+   "evet": 0.5,
+   "hayir": 0.0,
+   "nasilsin": 0.0,
+   "adim_isim": 0.79,
+   "hasta": 0.43,
+   "agri": 0.25,
+   "doktor": 0.29,
+   "isaret_yok": 0.68
+  }
+ },
+ "B_kisi_bazli_gorulmeyen_kisi": {
+  "dogruluk": 0.365,
+  "makro_f1": 0.338,
+  "top3": 0.627,
+  "sozluk_ifadeleri_dogruluk": 0.308,
+  "n": 373,
+  "sinif_basina_recall": {
+   "merhaba": 0.25,
+   "gunaydin": 0.34,
+   "tesekkur_ederim": 0.26,
+   "ozur_dilerim": 0.56,
+   "lutfen": 0.31,
+   "evet": 0.47,
+   "hayir": 0.5,
+   "nasilsin": 0.05,
+   "adim_isim": 0.35,
+   "hasta": 0.19,
+   "agri": 0.38,
+   "doktor": 0.14,
+   "isaret_yok": 0.57
+  }
+ },
+ "tohum": 1,
+ "veri": "C:\\TID_proje\\veriseti_onceki_373.npz"
+}

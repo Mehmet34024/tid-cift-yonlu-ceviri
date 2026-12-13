@@ -1,0 +1,1541 @@
+{
+ "373": {
+  "n_tohum": 5,
+  "pencere": 373,
+  "A": {
+   "dogruluk": [
+    0.468,
+    0.022
+   ],
+   "makro_f1": [
+    0.347,
+    0.027
+   ],
+   "top3": [
+    0.742,
+    0.059
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.403,
+    0.032
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.3,
+    "gunaydin": 0.4,
+    "tesekkur_ederim": 0.24,
+    "ozur_dilerim": 0.07,
+    "lutfen": 0.6,
+    "evet": 0.6,
+    "hayir": 0.4,
+    "nasilsin": 0.0,
+    "adim_isim": 0.78,
+    "hasta": 0.32,
+    "agri": 0.15,
+    "doktor": 0.3,
+    "isaret_yok": 0.7
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.386,
+    0.015
+   ],
+   "makro_f1": [
+    0.359,
+    0.014
+   ],
+   "top3": [
+    0.658,
+    0.023
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.338,
+    0.019
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.39,
+    "gunaydin": 0.3,
+    "tesekkur_ederim": 0.21,
+    "ozur_dilerim": 0.56,
+    "lutfen": 0.43,
+    "evet": 0.42,
+    "hayir": 0.5,
+    "nasilsin": 0.05,
+    "adim_isim": 0.43,
+    "hasta": 0.21,
+    "agri": 0.36,
+    "doktor": 0.31,
+    "isaret_yok": 0.56
+   }
+  }
+ },
+ "375": {
+  "n_tohum": 5,
+  "pencere": 375,
+  "A": {
+   "dogruluk": [
+    0.397,
+    0.027
+   ],
+   "makro_f1": [
+    0.301,
+    0.036
+   ],
+   "top3": [
+    0.648,
+    0.061
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.32,
+    0.038
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.51,
+    "gunaydin": 0.09,
+    "tesekkur_ederim": 0.43,
+    "ozur_dilerim": 0.5,
+    "lutfen": 0.26,
+    "evet": 0.0,
+    "hayir": 0.2,
+    "nasilsin": 0.2,
+    "adim_isim": 0.54,
+    "hasta": 0.35,
+    "agri": 0.45,
+    "doktor": 0.13,
+    "isaret_yok": 0.73
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.376,
+    0.028
+   ],
+   "makro_f1": [
+    0.364,
+    0.022
+   ],
+   "top3": [
+    0.652,
+    0.021
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.36,
+    0.03
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.48,
+    "gunaydin": 0.29,
+    "tesekkur_ederim": 0.23,
+    "ozur_dilerim": 0.68,
+    "lutfen": 0.37,
+    "evet": 0.48,
+    "hayir": 0.6,
+    "nasilsin": 0.07,
+    "adim_isim": 0.43,
+    "hasta": 0.35,
+    "agri": 0.27,
+    "doktor": 0.32,
+    "isaret_yok": 0.43
+   }
+  }
+ },
+ "380": {
+  "n_tohum": 5,
+  "pencere": 380,
+  "A": {
+   "dogruluk": [
+    0.368,
+    0.056
+   ],
+   "makro_f1": [
+    0.274,
+    0.058
+   ],
+   "top3": [
+    0.652,
+    0.069
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.287,
+    0.054
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.37,
+    "gunaydin": 0.11,
+    "tesekkur_ederim": 0.37,
+    "ozur_dilerim": 0.57,
+    "lutfen": 0.11,
+    "evet": 0.0,
+    "hayir": 0.1,
+    "nasilsin": 0.26,
+    "adim_isim": 0.53,
+    "hasta": 0.24,
+    "agri": 0.31,
+    "doktor": 0.16,
+    "isaret_yok": 0.7
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.391,
+    0.023
+   ],
+   "makro_f1": [
+    0.377,
+    0.026
+   ],
+   "top3": [
+    0.68,
+    0.024
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.366,
+    0.018
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.43,
+    "gunaydin": 0.34,
+    "tesekkur_ederim": 0.23,
+    "ozur_dilerim": 0.54,
+    "lutfen": 0.4,
+    "evet": 0.57,
+    "hayir": 0.57,
+    "nasilsin": 0.1,
+    "adim_isim": 0.48,
+    "hasta": 0.32,
+    "agri": 0.27,
+    "doktor": 0.32,
+    "isaret_yok": 0.48
+   }
+  }
+ },
+ "381": {
+  "n_tohum": 5,
+  "pencere": 381,
+  "A": {
+   "dogruluk": [
+    0.393,
+    0.039
+   ],
+   "makro_f1": [
+    0.311,
+    0.063
+   ],
+   "top3": [
+    0.639,
+    0.067
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.318,
+    0.048
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.31,
+    "gunaydin": 0.14,
+    "tesekkur_ederim": 0.43,
+    "ozur_dilerim": 0.55,
+    "lutfen": 0.09,
+    "evet": 0.0,
+    "hayir": 0.2,
+    "nasilsin": 0.4,
+    "adim_isim": 0.51,
+    "hasta": 0.29,
+    "agri": 0.46,
+    "doktor": 0.21,
+    "isaret_yok": 0.71
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.385,
+    0.036
+   ],
+   "makro_f1": [
+    0.369,
+    0.027
+   ],
+   "top3": [
+    0.667,
+    0.019
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.357,
+    0.023
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.41,
+    "gunaydin": 0.32,
+    "tesekkur_ederim": 0.19,
+    "ozur_dilerim": 0.65,
+    "lutfen": 0.49,
+    "evet": 0.54,
+    "hayir": 0.56,
+    "nasilsin": 0.07,
+    "adim_isim": 0.47,
+    "hasta": 0.28,
+    "agri": 0.25,
+    "doktor": 0.3,
+    "isaret_yok": 0.49
+   }
+  }
+ },
+ "a_ek": {
+  "n_tohum": 5,
+  "pencere": 358,
+  "A": {
+   "dogruluk": [
+    0.468,
+    0.043
+   ],
+   "makro_f1": [
+    0.415,
+    0.056
+   ],
+   "top3": [
+    0.725,
+    0.029
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.443,
+    0.033
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.73,
+    "gunaydin": 0.16,
+    "tesekkur_ederim": 0.97,
+    "ozur_dilerim": 0.67,
+    "lutfen": 0.33,
+    "evet": 0.23,
+    "hayir": 0.4,
+    "nasilsin": 0.4,
+    "adim_isim": 0.7,
+    "hasta": 0.18,
+    "agri": 0.5,
+    "doktor": 0.15,
+    "isaret_yok": 0.57
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.399,
+    0.023
+   ],
+   "makro_f1": [
+    0.394,
+    0.026
+   ],
+   "top3": [
+    0.697,
+    0.014
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.368,
+    0.026
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.58,
+    "gunaydin": 0.34,
+    "tesekkur_ederim": 0.3,
+    "ozur_dilerim": 0.7,
+    "lutfen": 0.49,
+    "evet": 0.24,
+    "hayir": 0.82,
+    "nasilsin": 0.09,
+    "adim_isim": 0.36,
+    "hasta": 0.21,
+    "agri": 0.3,
+    "doktor": 0.3,
+    "isaret_yok": 0.5
+   }
+  }
+ },
+ "a_on": {
+  "n_tohum": 5,
+  "pencere": 358,
+  "A": {
+   "dogruluk": [
+    0.538,
+    0.04
+   ],
+   "makro_f1": [
+    0.512,
+    0.049
+   ],
+   "top3": [
+    0.785,
+    0.03
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.516,
+    0.051
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.83,
+    "gunaydin": 0.16,
+    "tesekkur_ederim": 0.94,
+    "ozur_dilerim": 0.8,
+    "lutfen": 0.5,
+    "evet": 0.3,
+    "hayir": 0.5,
+    "nasilsin": 0.47,
+    "adim_isim": 0.65,
+    "hasta": 0.44,
+    "agri": 0.6,
+    "doktor": 0.23,
+    "isaret_yok": 0.63
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.486,
+    0.024
+   ],
+   "makro_f1": [
+    0.513,
+    0.019
+   ],
+   "top3": [
+    0.74,
+    0.016
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.492,
+    0.026
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.76,
+    "gunaydin": 0.46,
+    "tesekkur_ederim": 0.44,
+    "ozur_dilerim": 0.83,
+    "lutfen": 0.59,
+    "evet": 0.48,
+    "hayir": 0.82,
+    "nasilsin": 0.22,
+    "adim_isim": 0.33,
+    "hasta": 0.7,
+    "agri": 0.45,
+    "doktor": 0.38,
+    "isaret_yok": 0.47
+   }
+  }
+ },
+ "a_on_399": {
+  "n_tohum": 5,
+  "pencere": 399,
+  "A": {
+   "dogruluk": [
+    0.531,
+    0.028
+   ],
+   "makro_f1": [
+    0.47,
+    0.028
+   ],
+   "top3": [
+    0.787,
+    0.026
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.508,
+    0.026
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.8,
+    "gunaydin": 0.13,
+    "tesekkur_ederim": 0.72,
+    "ozur_dilerim": 0.8,
+    "lutfen": 0.1,
+    "evet": 0.52,
+    "hayir": 0.86,
+    "nasilsin": 0.2,
+    "adim_isim": 0.53,
+    "hasta": 0.33,
+    "agri": 0.71,
+    "doktor": 0.2,
+    "isaret_yok": 0.62
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.505,
+    0.015
+   ],
+   "makro_f1": [
+    0.51,
+    0.011
+   ],
+   "top3": [
+    0.755,
+    0.015
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.498,
+    0.013
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.73,
+    "gunaydin": 0.43,
+    "tesekkur_ederim": 0.42,
+    "ozur_dilerim": 0.88,
+    "lutfen": 0.51,
+    "evet": 0.42,
+    "hayir": 0.72,
+    "nasilsin": 0.14,
+    "adim_isim": 0.5,
+    "hasta": 0.57,
+    "agri": 0.52,
+    "doktor": 0.4,
+    "isaret_yok": 0.54
+   }
+  }
+ },
+ "a_on_ek": {
+  "n_tohum": 5,
+  "pencere": 358,
+  "A": {
+   "dogruluk": [
+    0.541,
+    0.044
+   ],
+   "makro_f1": [
+    0.502,
+    0.048
+   ],
+   "top3": [
+    0.76,
+    0.032
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.523,
+    0.042
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.83,
+    "gunaydin": 0.14,
+    "tesekkur_ederim": 0.97,
+    "ozur_dilerim": 0.67,
+    "lutfen": 0.37,
+    "evet": 0.17,
+    "hayir": 0.5,
+    "nasilsin": 0.47,
+    "adim_isim": 0.83,
+    "hasta": 0.53,
+    "agri": 0.65,
+    "doktor": 0.21,
+    "isaret_yok": 0.62
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.449,
+    0.023
+   ],
+   "makro_f1": [
+    0.472,
+    0.023
+   ],
+   "top3": [
+    0.713,
+    0.018
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.43,
+    0.025
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.72,
+    "gunaydin": 0.32,
+    "tesekkur_ederim": 0.41,
+    "ozur_dilerim": 0.89,
+    "lutfen": 0.62,
+    "evet": 0.21,
+    "hayir": 0.86,
+    "nasilsin": 0.19,
+    "adim_isim": 0.29,
+    "hasta": 0.37,
+    "agri": 0.44,
+    "doktor": 0.35,
+    "isaret_yok": 0.51
+   }
+  }
+ },
+ "f_ek200": {
+  "n_tohum": 5,
+  "pencere": 358,
+  "A": {
+   "dogruluk": [
+    0.532,
+    0.013
+   ],
+   "makro_f1": [
+    0.492,
+    0.019
+   ],
+   "top3": [
+    0.771,
+    0.028
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.5,
+    0.029
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.86,
+    "gunaydin": 0.22,
+    "tesekkur_ederim": 0.97,
+    "ozur_dilerim": 0.65,
+    "lutfen": 0.37,
+    "evet": 0.07,
+    "hayir": 0.5,
+    "nasilsin": 0.4,
+    "adim_isim": 0.73,
+    "hasta": 0.49,
+    "agri": 0.6,
+    "doktor": 0.21,
+    "isaret_yok": 0.66
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.468,
+    0.023
+   ],
+   "makro_f1": [
+    0.488,
+    0.015
+   ],
+   "top3": [
+    0.74,
+    0.028
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.456,
+    0.032
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.74,
+    "gunaydin": 0.43,
+    "tesekkur_ederim": 0.4,
+    "ozur_dilerim": 0.89,
+    "lutfen": 0.6,
+    "evet": 0.24,
+    "hayir": 0.83,
+    "nasilsin": 0.25,
+    "adim_isim": 0.29,
+    "hasta": 0.33,
+    "agri": 0.56,
+    "doktor": 0.36,
+    "isaret_yok": 0.51
+   }
+  }
+ },
+ "f_ep60": {
+  "n_tohum": 5,
+  "pencere": 358,
+  "A": {
+   "dogruluk": [
+    0.547,
+    0.047
+   ],
+   "makro_f1": [
+    0.53,
+    0.05
+   ],
+   "top3": [
+    0.778,
+    0.02
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.543,
+    0.05
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.83,
+    "gunaydin": 0.22,
+    "tesekkur_ederim": 1.0,
+    "ozur_dilerim": 0.85,
+    "lutfen": 0.47,
+    "evet": 0.33,
+    "hayir": 0.5,
+    "nasilsin": 0.6,
+    "adim_isim": 0.73,
+    "hasta": 0.45,
+    "agri": 0.5,
+    "doktor": 0.23,
+    "isaret_yok": 0.56
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.501,
+    0.023
+   ],
+   "makro_f1": [
+    0.522,
+    0.023
+   ],
+   "top3": [
+    0.74,
+    0.017
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.506,
+    0.028
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.75,
+    "gunaydin": 0.39,
+    "tesekkur_ederim": 0.42,
+    "ozur_dilerim": 0.82,
+    "lutfen": 0.49,
+    "evet": 0.5,
+    "hayir": 0.82,
+    "nasilsin": 0.28,
+    "adim_isim": 0.48,
+    "hasta": 0.62,
+    "agri": 0.47,
+    "doktor": 0.37,
+    "isaret_yok": 0.48
+   }
+  }
+ },
+ "f_lr1": {
+  "n_tohum": 5,
+  "pencere": 358,
+  "A": {
+   "dogruluk": [
+    0.537,
+    0.037
+   ],
+   "makro_f1": [
+    0.508,
+    0.053
+   ],
+   "top3": [
+    0.787,
+    0.015
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.523,
+    0.042
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.86,
+    "gunaydin": 0.2,
+    "tesekkur_ederim": 0.91,
+    "ozur_dilerim": 0.8,
+    "lutfen": 0.33,
+    "evet": 0.23,
+    "hayir": 0.5,
+    "nasilsin": 0.47,
+    "adim_isim": 0.64,
+    "hasta": 0.62,
+    "agri": 0.6,
+    "doktor": 0.25,
+    "isaret_yok": 0.6
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.494,
+    0.016
+   ],
+   "makro_f1": [
+    0.513,
+    0.019
+   ],
+   "top3": [
+    0.761,
+    0.021
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.482,
+    0.019
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.77,
+    "gunaydin": 0.41,
+    "tesekkur_ederim": 0.48,
+    "ozur_dilerim": 0.8,
+    "lutfen": 0.51,
+    "evet": 0.5,
+    "hayir": 0.82,
+    "nasilsin": 0.24,
+    "adim_isim": 0.36,
+    "hasta": 0.71,
+    "agri": 0.31,
+    "doktor": 0.39,
+    "isaret_yok": 0.53
+   }
+  }
+ },
+ "f_rnnlr": {
+  "n_tohum": 5,
+  "pencere": 358,
+  "A": {
+   "dogruluk": [
+    0.585,
+    0.026
+   ],
+   "makro_f1": [
+    0.573,
+    0.017
+   ],
+   "top3": [
+    0.78,
+    0.019
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.593,
+    0.022
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.97,
+    "gunaydin": 0.2,
+    "tesekkur_ederim": 1.0,
+    "ozur_dilerim": 0.78,
+    "lutfen": 0.67,
+    "evet": 0.26,
+    "hayir": 0.5,
+    "nasilsin": 0.67,
+    "adim_isim": 0.71,
+    "hasta": 0.73,
+    "agri": 0.75,
+    "doktor": 0.23,
+    "isaret_yok": 0.55
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.489,
+    0.015
+   ],
+   "makro_f1": [
+    0.509,
+    0.012
+   ],
+   "top3": [
+    0.751,
+    0.006
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.477,
+    0.01
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.75,
+    "gunaydin": 0.34,
+    "tesekkur_ederim": 0.48,
+    "ozur_dilerim": 0.84,
+    "lutfen": 0.59,
+    "evet": 0.5,
+    "hayir": 0.86,
+    "nasilsin": 0.37,
+    "adim_isim": 0.38,
+    "hasta": 0.78,
+    "agri": 0.22,
+    "doktor": 0.25,
+    "isaret_yok": 0.53
+   }
+  }
+ },
+ "s2_on": {
+  "n_tohum": 5,
+  "pencere": 399,
+  "A": {
+   "dogruluk": [
+    0.629,
+    0.03
+   ],
+   "makro_f1": [
+    0.527,
+    0.028
+   ],
+   "top3": [
+    0.929,
+    0.021
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.42,
+    0.08
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.74,
+    "tesekkur_ederim": 0.54,
+    "ozur_dilerim": 0.7,
+    "evet": 0.09,
+    "hayir": 0.4,
+    "hasta": 0.3,
+    "doktor": 0.53,
+    "isaret_yok": 0.76
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.663,
+    0.016
+   ],
+   "makro_f1": [
+    0.601,
+    0.018
+   ],
+   "top3": [
+    0.907,
+    0.011
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.534,
+    0.021
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.76,
+    "tesekkur_ederim": 0.54,
+    "ozur_dilerim": 0.77,
+    "evet": 0.17,
+    "hayir": 0.81,
+    "hasta": 0.46,
+    "doktor": 0.38,
+    "isaret_yok": 0.75
+   }
+  },
+  "C": {
+   "dogruluk": [
+    0.859,
+    0.043
+   ],
+   "makro_f1": [
+    0.851,
+    0.049
+   ],
+   "top3": [
+    0.982,
+    0.012
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.897,
+    0.036
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.98,
+    "tesekkur_ederim": 0.88,
+    "ozur_dilerim": 0.99,
+    "evet": 0.67,
+    "hayir": 0.99,
+    "hasta": 0.99,
+    "doktor": 0.98,
+    "yardim": 0.99,
+    "tamam": 0.98,
+    "hoscakal": 0.67,
+    "gecmis_olsun": 0.85,
+    "ilac": 0.83,
+    "isaret_yok": 0.81
+   }
+  }
+ },
+ "s2_on_rlr": {
+  "n_tohum": 5,
+  "pencere": 399,
+  "A": {
+   "dogruluk": [
+    0.631,
+    0.016
+   ],
+   "makro_f1": [
+    0.556,
+    0.053
+   ],
+   "top3": [
+    0.939,
+    0.011
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.434,
+    0.08
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.53,
+    "tesekkur_ederim": 0.53,
+    "ozur_dilerim": 0.8,
+    "evet": 0.13,
+    "hayir": 0.8,
+    "hasta": 0.2,
+    "doktor": 0.57,
+    "isaret_yok": 0.76
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.681,
+    0.01
+   ],
+   "makro_f1": [
+    0.613,
+    0.017
+   ],
+   "top3": [
+    0.926,
+    0.01
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.512,
+    0.025
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.7,
+    "tesekkur_ederim": 0.5,
+    "ozur_dilerim": 0.83,
+    "evet": 0.17,
+    "hayir": 0.8,
+    "hasta": 0.45,
+    "doktor": 0.34,
+    "isaret_yok": 0.8
+   }
+  },
+  "C": {
+   "dogruluk": [
+    0.918,
+    0.013
+   ],
+   "makro_f1": [
+    0.911,
+    0.019
+   ],
+   "top3": [
+    0.992,
+    0.005
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.936,
+    0.016
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 1.0,
+    "tesekkur_ederim": 0.96,
+    "ozur_dilerim": 1.0,
+    "evet": 0.75,
+    "hayir": 0.96,
+    "hasta": 0.99,
+    "doktor": 1.0,
+    "yardim": 1.0,
+    "tamam": 0.84,
+    "hoscakal": 0.86,
+    "gecmis_olsun": 1.0,
+    "ilac": 0.88,
+    "isaret_yok": 0.89
+   }
+  }
+ },
+ "s2_sifir": {
+  "n_tohum": 5,
+  "pencere": 399,
+  "A": {
+   "dogruluk": [
+    0.509,
+    0.072
+   ],
+   "makro_f1": [
+    0.352,
+    0.059
+   ],
+   "top3": [
+    0.84,
+    0.035
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.264,
+    0.08
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.4,
+    "tesekkur_ederim": 0.33,
+    "ozur_dilerim": 0.55,
+    "evet": 0.0,
+    "hayir": 0.3,
+    "hasta": 0.2,
+    "doktor": 0.4,
+    "isaret_yok": 0.66
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.612,
+    0.032
+   ],
+   "makro_f1": [
+    0.507,
+    0.024
+   ],
+   "top3": [
+    0.894,
+    0.011
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.445,
+    0.022
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.65,
+    "tesekkur_ederim": 0.4,
+    "ozur_dilerim": 0.72,
+    "evet": 0.12,
+    "hayir": 0.65,
+    "hasta": 0.29,
+    "doktor": 0.41,
+    "isaret_yok": 0.73
+   }
+  },
+  "C": {
+   "dogruluk": [
+    0.785,
+    0.009
+   ],
+   "makro_f1": [
+    0.788,
+    0.007
+   ],
+   "top3": [
+    0.984,
+    0.005
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.851,
+    0.019
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.84,
+    "tesekkur_ederim": 0.9,
+    "ozur_dilerim": 0.99,
+    "evet": 0.68,
+    "hayir": 0.87,
+    "hasta": 1.0,
+    "doktor": 0.98,
+    "yardim": 0.92,
+    "tamam": 0.99,
+    "hoscakal": 0.36,
+    "gecmis_olsun": 0.9,
+    "ilac": 0.82,
+    "isaret_yok": 0.7
+   }
+  }
+ },
+ "v2_399": {
+  "n_tohum": 5,
+  "pencere": 399,
+  "A": {
+   "dogruluk": [
+    0.39,
+    0.028
+   ],
+   "makro_f1": [
+    0.34,
+    0.018
+   ],
+   "top3": [
+    0.748,
+    0.026
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.342,
+    0.027
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.67,
+    "gunaydin": 0.11,
+    "tesekkur_ederim": 0.4,
+    "ozur_dilerim": 0.65,
+    "lutfen": 0.1,
+    "evet": 0.15,
+    "hayir": 0.86,
+    "nasilsin": 0.2,
+    "adim_isim": 0.63,
+    "hasta": 0.07,
+    "agri": 0.31,
+    "doktor": 0.1,
+    "isaret_yok": 0.57
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.385,
+    0.029
+   ],
+   "makro_f1": [
+    0.356,
+    0.033
+   ],
+   "top3": [
+    0.683,
+    0.014
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.355,
+    0.032
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.6,
+    "gunaydin": 0.34,
+    "tesekkur_ederim": 0.24,
+    "ozur_dilerim": 0.44,
+    "lutfen": 0.4,
+    "evet": 0.25,
+    "hayir": 0.47,
+    "nasilsin": 0.05,
+    "adim_isim": 0.42,
+    "hasta": 0.05,
+    "agri": 0.49,
+    "doktor": 0.4,
+    "isaret_yok": 0.49
+   }
+  }
+ },
+ "v2_blend": {
+  "n_tohum": 5,
+  "pencere": 358,
+  "A": {
+   "dogruluk": [
+    0.402,
+    0.027
+   ],
+   "makro_f1": [
+    0.324,
+    0.036
+   ],
+   "top3": [
+    0.714,
+    0.045
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.316,
+    0.041
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.7,
+    "gunaydin": 0.12,
+    "tesekkur_ederim": 0.63,
+    "ozur_dilerim": 0.32,
+    "lutfen": 0.23,
+    "evet": 0.07,
+    "hayir": 0.4,
+    "nasilsin": 0.33,
+    "adim_isim": 0.5,
+    "hasta": 0.13,
+    "agri": 0.5,
+    "doktor": 0.12,
+    "isaret_yok": 0.76
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.35,
+    0.022
+   ],
+   "makro_f1": [
+    0.336,
+    0.024
+   ],
+   "top3": [
+    0.64,
+    0.019
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.312,
+    0.031
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.52,
+    "gunaydin": 0.3,
+    "tesekkur_ederim": 0.07,
+    "ozur_dilerim": 0.48,
+    "lutfen": 0.52,
+    "evet": 0.48,
+    "hayir": 0.5,
+    "nasilsin": 0.02,
+    "adim_isim": 0.31,
+    "hasta": 0.19,
+    "agri": 0.37,
+    "doktor": 0.32,
+    "isaret_yok": 0.47
+   }
+  }
+ },
+ "v2_hepsi": {
+  "n_tohum": 5,
+  "pencere": 358,
+  "A": {
+   "dogruluk": [
+    0.381,
+    0.034
+   ],
+   "makro_f1": [
+    0.308,
+    0.053
+   ],
+   "top3": [
+    0.679,
+    0.043
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.291,
+    0.046
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.54,
+    "gunaydin": 0.1,
+    "tesekkur_ederim": 0.46,
+    "ozur_dilerim": 0.42,
+    "lutfen": 0.17,
+    "evet": 0.03,
+    "hayir": 0.4,
+    "nasilsin": 0.33,
+    "adim_isim": 0.47,
+    "hasta": 0.13,
+    "agri": 0.6,
+    "doktor": 0.13,
+    "isaret_yok": 0.76
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.348,
+    0.031
+   ],
+   "makro_f1": [
+    0.323,
+    0.028
+   ],
+   "top3": [
+    0.624,
+    0.039
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.306,
+    0.03
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.57,
+    "gunaydin": 0.33,
+    "tesekkur_ederim": 0.06,
+    "ozur_dilerim": 0.48,
+    "lutfen": 0.51,
+    "evet": 0.44,
+    "hayir": 0.56,
+    "nasilsin": 0.01,
+    "adim_isim": 0.37,
+    "hasta": 0.06,
+    "agri": 0.33,
+    "doktor": 0.24,
+    "isaret_yok": 0.48
+   }
+  }
+ },
+ "v2_temel": {
+  "n_tohum": 5,
+  "pencere": 358,
+  "A": {
+   "dogruluk": [
+    0.396,
+    0.042
+   ],
+   "makro_f1": [
+    0.312,
+    0.048
+   ],
+   "top3": [
+    0.71,
+    0.052
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.339,
+    0.033
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.7,
+    "gunaydin": 0.1,
+    "tesekkur_ederim": 0.63,
+    "ozur_dilerim": 0.57,
+    "lutfen": 0.07,
+    "evet": 0.0,
+    "hayir": 0.2,
+    "nasilsin": 0.13,
+    "adim_isim": 0.57,
+    "hasta": 0.18,
+    "agri": 0.55,
+    "doktor": 0.2,
+    "isaret_yok": 0.64
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.365,
+    0.028
+   ],
+   "makro_f1": [
+    0.339,
+    0.026
+   ],
+   "top3": [
+    0.641,
+    0.016
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.337,
+    0.024
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.57,
+    "gunaydin": 0.44,
+    "tesekkur_ederim": 0.04,
+    "ozur_dilerim": 0.49,
+    "lutfen": 0.38,
+    "evet": 0.59,
+    "hayir": 0.53,
+    "nasilsin": 0.05,
+    "adim_isim": 0.44,
+    "hasta": 0.1,
+    "agri": 0.25,
+    "doktor": 0.33,
+    "isaret_yok": 0.46
+   }
+  }
+ },
+ "v2_yuz_nokta": {
+  "n_tohum": 5,
+  "pencere": 358,
+  "A": {
+   "dogruluk": [
+    0.407,
+    0.021
+   ],
+   "makro_f1": [
+    0.319,
+    0.038
+   ],
+   "top3": [
+    0.686,
+    0.023
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.327,
+    0.017
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.7,
+    "gunaydin": 0.14,
+    "tesekkur_ederim": 0.49,
+    "ozur_dilerim": 0.55,
+    "lutfen": 0.07,
+    "evet": 0.0,
+    "hayir": 0.3,
+    "nasilsin": 0.47,
+    "adim_isim": 0.54,
+    "hasta": 0.11,
+    "agri": 0.55,
+    "doktor": 0.17,
+    "isaret_yok": 0.74
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.363,
+    0.023
+   ],
+   "makro_f1": [
+    0.343,
+    0.019
+   ],
+   "top3": [
+    0.647,
+    0.029
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.323,
+    0.03
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.54,
+    "gunaydin": 0.35,
+    "tesekkur_ederim": 0.05,
+    "ozur_dilerim": 0.51,
+    "lutfen": 0.48,
+    "evet": 0.41,
+    "hayir": 0.54,
+    "nasilsin": 0.05,
+    "adim_isim": 0.4,
+    "hasta": 0.18,
+    "agri": 0.32,
+    "doktor": 0.26,
+    "isaret_yok": 0.49
+   }
+  }
+ },
+ "v2y_temel": {
+  "n_tohum": 5,
+  "pencere": 356,
+  "A": {
+   "dogruluk": [
+    0.472,
+    0.048
+   ],
+   "makro_f1": [
+    0.371,
+    0.048
+   ],
+   "top3": [
+    0.706,
+    0.04
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.368,
+    0.087
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.52,
+    "gunaydin": 0.5,
+    "tesekkur_ederim": 0.44,
+    "ozur_dilerim": 0.26,
+    "lutfen": 0.5,
+    "evet": 0.6,
+    "hayir": 0.0,
+    "nasilsin": 0.0,
+    "adim_isim": 0.48,
+    "hasta": 0.0,
+    "agri": 0.55,
+    "doktor": 0.38,
+    "isaret_yok": 0.78
+   }
+  },
+  "B": {
+   "dogruluk": [
+    0.358,
+    0.008
+   ],
+   "makro_f1": [
+    0.332,
+    0.015
+   ],
+   "top3": [
+    0.643,
+    0.012
+   ],
+   "sozluk_ifadeleri_dogruluk": [
+    0.304,
+    0.03
+   ],
+   "sinif_recall_ort": {
+    "merhaba": 0.52,
+    "gunaydin": 0.24,
+    "tesekkur_ederim": 0.1,
+    "ozur_dilerim": 0.54,
+    "lutfen": 0.54,
+    "evet": 0.29,
+    "hayir": 0.53,
+    "nasilsin": 0.03,
+    "adim_isim": 0.42,
+    "hasta": 0.2,
+    "agri": 0.23,
+    "doktor": 0.25,
+    "isaret_yok": 0.53
+   }
+  }
+ }
+}

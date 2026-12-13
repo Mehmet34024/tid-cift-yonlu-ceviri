@@ -1,0 +1,13 @@
+# Yön 1 sunucusu (çalışma anı). Sürümler C:\TID_proje\venv'de kurulu ve test edilmiş olanlardır (13.12.2026).
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+numpy==2.5.5
+torch==2.15.0+cpu
+mediapipe==1.4.0
+opencv-python==5.1.0.95
+imageio-ffmpeg==0.8.2   # test bölümü: AUTSL videolarını H.264'e çevirme
+faster-whisper==1.2.1   # Yön 2 ses -> metin (ctranslate2 4.9.3, av 19.1.0 ile kuruldu); model: <TID_VERI>/modeller/whisper-small
+av==19.1.0              # ses çözme (sunucu/ses.py kendi PyAV çözücüsünü kullanır)
+# Veri hazırlama / eğitim betikleri ayrıca: scikit-learn==1.10.0 matplotlib==3.11.2 yt-dlp==2026.12.6

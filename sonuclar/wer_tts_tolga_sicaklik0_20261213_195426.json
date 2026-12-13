@@ -1,0 +1,252 @@
+{
+ "ozet": {
+  "cumle": 10,
+  "WER": 0.0,
+  "CER": 0.0,
+  "tam_dogru_cumle": 10,
+  "sozluk_isabet": "13/13",
+  "sozluk_fazla": 0,
+  "tanima_ms_ortalama": 1138,
+  "ses_sn_toplam": 29.4,
+  "ortam_dbfs": null,
+  "snr_db_medyan": 104.2,
+  "gurultu_dbfs_medyan": -120.0
+ },
+ "ayar": {
+  "model": "faster-whisper-small",
+  "cihaz": "cpu int8",
+  "dil": "tr",
+  "beam": 5,
+  "vad": true,
+  "temperature": 0.0,
+  "kaynak": "dosya"
+ },
+ "cumleler": [
+  {
+   "no": 1,
+   "referans": "Merhaba, nasılsınız?",
+   "tanınan": "Merhaba, nasılsınız?",
+   "kelime": 2,
+   "kelime_hata": 0,
+   "karakter": 18,
+   "karakter_hata": 0,
+   "ses_sn": 2.52,
+   "tanima_ms": 1229,
+   "sozluk_ref": [
+    "merhaba"
+   ],
+   "sozluk_taninan": [
+    "merhaba"
+   ],
+   "sozluk_dogru": 1,
+   "sozluk_fazla": 0,
+   "gurultu_dbfs": -120.0,
+   "konusma_dbfs": -18.1,
+   "snr_db": 101.9
+  },
+  {
+   "no": 2,
+   "referans": "Bugün çok hastayım, doktora gitmem gerekiyor.",
+   "tanınan": "Bugün çok hastayım, doktora gitmem gerekiyor.",
+   "kelime": 6,
+   "kelime_hata": 0,
+   "karakter": 43,
+   "karakter_hata": 0,
+   "ses_sn": 3.79,
+   "tanima_ms": 1183,
+   "sozluk_ref": [
+    "doktor",
+    "hasta"
+   ],
+   "sozluk_taninan": [
+    "doktor",
+    "hasta"
+   ],
+   "sozluk_dogru": 2,
+   "sozluk_fazla": 0,
+   "gurultu_dbfs": -120.0,
+   "konusma_dbfs": -15.8,
+   "snr_db": 104.2
+  },
+  {
+   "no": 3,
+   "referans": "Teşekkür ederim, çok yardımcı oldunuz.",
+   "tanınan": "Teşekkür ederim. Çok yardımcı oldunuz.",
+   "kelime": 5,
+   "kelime_hata": 0,
+   "karakter": 36,
+   "karakter_hata": 0,
+   "ses_sn": 3.29,
+   "tanima_ms": 1133,
+   "sozluk_ref": [
+    "tesekkur_ederim"
+   ],
+   "sozluk_taninan": [
+    "tesekkur_ederim"
+   ],
+   "sozluk_dogru": 1,
+   "sozluk_fazla": 0,
+   "gurultu_dbfs": -120.0,
+   "konusma_dbfs": -14.3,
+   "snr_db": 105.7
+  },
+  {
+   "no": 4,
+   "referans": "Özür dilerim, biraz geç kaldım.",
+   "tanınan": "Özür dilerim, biraz geç kaldım.",
+   "kelime": 5,
+   "kelime_hata": 0,
+   "karakter": 29,
+   "karakter_hata": 0,
+   "ses_sn": 2.96,
+   "tanima_ms": 1140,
+   "sozluk_ref": [
+    "ozur_dilerim"
+   ],
+   "sozluk_taninan": [
+    "ozur_dilerim"
+   ],
+   "sozluk_dogru": 1,
+   "sozluk_fazla": 0,
+   "gurultu_dbfs": -120.0,
+   "konusma_dbfs": -16.5,
+   "snr_db": 103.5
+  },
+  {
+   "no": 5,
+   "referans": "Evet, ilacımı sabah aldım.",
+   "tanınan": "Evet, ilacımı sabah aldım.",
+   "kelime": 4,
+   "kelime_hata": 0,
+   "karakter": 24,
+   "karakter_hata": 0,
+   "ses_sn": 2.73,
+   "tanima_ms": 1117,
+   "sozluk_ref": [
+    "evet",
+    "ilac"
+   ],
+   "sozluk_taninan": [
+    "evet",
+    "ilac"
+   ],
+   "sozluk_dogru": 2,
+   "sozluk_fazla": 0,
+   "gurultu_dbfs": -120.0,
+   "konusma_dbfs": -15.3,
+   "snr_db": 104.7
+  },
+  {
+   "no": 6,
+   "referans": "Hayır, başım ağrımıyor.",
+   "tanınan": "Hayır, başım ağrımıyor.",
+   "kelime": 3,
+   "kelime_hata": 0,
+   "karakter": 21,
+   "karakter_hata": 0,
+   "ses_sn": 2.65,
+   "tanima_ms": 1098,
+   "sozluk_ref": [
+    "hayir"
+   ],
+   "sozluk_taninan": [
+    "hayir"
+   ],
+   "sozluk_dogru": 1,
+   "sozluk_fazla": 0,
+   "gurultu_dbfs": -120.0,
+   "konusma_dbfs": -15.9,
+   "snr_db": 104.1
+  },
+  {
+   "no": 7,
+   "referans": "Lütfen bana yardım edin.",
+   "tanınan": "Lütfen bana yardım edin.",
+   "kelime": 4,
+   "kelime_hata": 0,
+   "karakter": 23,
+   "karakter_hata": 0,
+   "ses_sn": 2.23,
+   "tanima_ms": 1097,
+   "sozluk_ref": [
+    "yardim"
+   ],
+   "sozluk_taninan": [
+    "yardim"
+   ],
+   "sozluk_dogru": 1,
+   "sozluk_fazla": 0,
+   "gurultu_dbfs": -120.0,
+   "konusma_dbfs": -15.1,
+   "snr_db": 104.9
+  },
+  {
+   "no": 8,
+   "referans": "Tamam, yarın tekrar görüşürüz.",
+   "tanınan": "Tamam, yarın tekrar görüşürüz.",
+   "kelime": 4,
+   "kelime_hata": 0,
+   "karakter": 28,
+   "karakter_hata": 0,
+   "ses_sn": 2.85,
+   "tanima_ms": 1108,
+   "sozluk_ref": [
+    "hoscakal",
+    "tamam"
+   ],
+   "sozluk_taninan": [
+    "hoscakal",
+    "tamam"
+   ],
+   "sozluk_dogru": 2,
+   "sozluk_fazla": 0,
+   "gurultu_dbfs": -120.0,
+   "konusma_dbfs": -15.8,
+   "snr_db": 104.2
+  },
+  {
+   "no": 9,
+   "referans": "Geçmiş olsun, umarım çabuk iyileşirsiniz.",
+   "tanınan": "Geçmiş olsun, umarım çabuk iyileşirsiniz.",
+   "kelime": 5,
+   "kelime_hata": 0,
+   "karakter": 39,
+   "karakter_hata": 0,
+   "ses_sn": 3.54,
+   "tanima_ms": 1179,
+   "sozluk_ref": [
+    "gecmis_olsun"
+   ],
+   "sozluk_taninan": [
+    "gecmis_olsun"
+   ],
+   "sozluk_dogru": 1,
+   "sozluk_fazla": 0,
+   "gurultu_dbfs": -120.0,
+   "konusma_dbfs": -16.4,
+   "snr_db": 103.6
+  },
+  {
+   "no": 10,
+   "referans": "Hoşça kal, kendine iyi bak.",
+   "tanınan": "Hoşça kal. Kendine iyi bak.",
+   "kelime": 5,
+   "kelime_hata": 0,
+   "karakter": 25,
+   "karakter_hata": 0,
+   "ses_sn": 2.85,
+   "tanima_ms": 1096,
+   "sozluk_ref": [
+    "hoscakal"
+   ],
+   "sozluk_taninan": [
+    "hoscakal"
+   ],
+   "sozluk_dogru": 1,
+   "sozluk_fazla": 0,
+   "gurultu_dbfs": -120.0,
+   "konusma_dbfs": -15.5,
+   "snr_db": 104.5
+  }
+ ]
+}

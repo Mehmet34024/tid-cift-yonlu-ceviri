@@ -1,0 +1,31 @@
+# Gizli / yerel ayarlar
+.env
+.env.*
+!.env.example
+.claude/
+
+# İç çalışma belgeleri (kişisel notlar, üçüncü kişi bilgileri)
+DEVIR.txt
+KAYNAKLAR.txt
+OKUBENI.md
+Kota Kurallari.txt
+TID Projesi Promptu.txt
+
+# Veri türevleri: YouTube kişi/segment eşlemesi ve AUTSL indeksi (lisans: yalnızca akademik, paylaşılmaz)
+veri_bilgisi/
+
+# Veri, model ve kayıtlar bu klasörde değil ($TID_VERI, varsayılan C:\TID_proje); yine de olası kopyalara karşı:
+*.mp4
+*.npy
+*.npz
+*.pt
+*.task
+*.zip
+kullanici_kayit/
+
+# Üretilen dosyalar
+__pycache__/
+*.pyc
+node_modules/
+dist/
+kod/03_uygulama/arayuz/public/wasm/

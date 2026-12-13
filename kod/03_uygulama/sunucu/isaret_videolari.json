@@ -1,0 +1,63 @@
+{
+ "_aciklama": "Yön 2 işaret videoları: AUTSL test bölümü, tek işaretçi (signer39; 12 ifadenin hepsi model tarafından doğru ve emin tanınıyor). Seçim: kod/03_uygulama (DEVIR.txt).",
+ "merhaba": {
+  "ornek": "signer39_sample142",
+  "kisi": "signer39",
+  "olasilik": 0.974
+ },
+ "tesekkur_ederim": {
+  "ornek": "signer39_sample467",
+  "kisi": "signer39",
+  "olasilik": 0.928
+ },
+ "ozur_dilerim": {
+  "ornek": "signer39_sample371",
+  "kisi": "signer39",
+  "olasilik": 0.989
+ },
+ "evet": {
+  "ornek": "signer39_sample92",
+  "kisi": "signer39",
+  "olasilik": 0.993
+ },
+ "hayir": {
+  "ornek": "signer39_sample457",
+  "kisi": "signer39",
+  "olasilik": 0.987
+ },
+ "hasta": {
+  "ornek": "signer39_sample10",
+  "kisi": "signer39",
+  "olasilik": 0.993
+ },
+ "doktor": {
+  "ornek": "signer39_sample654",
+  "kisi": "signer39",
+  "olasilik": 0.986
+ },
+ "yardim": {
+  "ornek": "signer39_sample636",
+  "kisi": "signer39",
+  "olasilik": 0.95
+ },
+ "tamam": {
+  "ornek": "signer39_sample505",
+  "kisi": "signer39",
+  "olasilik": 0.966
+ },
+ "hoscakal": {
+  "ornek": "signer39_sample392",
+  "kisi": "signer39",
+  "olasilik": 0.849
+ },
+ "gecmis_olsun": {
+  "ornek": "signer39_sample358",
+  "kisi": "signer39",
+  "olasilik": 0.958
+ },
+ "ilac": {
+  "ornek": "signer39_sample21",
+  "kisi": "signer39",
+  "olasilik": 0.971
+ }
+}

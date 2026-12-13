@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TİD Çeviri</title>
+<link rel="stylesheet" href="/src/stil.css">
+</head>
+<body>
+<header>
+  <h1>TİD Çeviri</h1>
+  <nav class="sekmeler" role="tablist">
+    <button id="sekme1" class="sekme etkin" role="tab" aria-selected="true">İşaret → Türkçe</button>
+    <button id="sekme2" class="sekme" role="tab" aria-selected="false">Ses / Metin → İşaret</button>
+  </nav>
+  <span id="durum">Hazırlanıyor…</span>
+</header>
+<div id="yon1">
+<main>
+  <section class="kamera">
+    <div class="sahne"><video id="video" autoplay muted playsinline></video><canvas id="cizim"></canvas><div id="kayitIsaret" hidden>● KAYIT</div></div>
+    <div class="kontrol">
+      <button id="kayit" disabled>Başlat</button>
+      <span class="ipucu">Boşluk tuşu: başlat / bitir · en fazla 8 sn</span>
+    </div>
+    <p class="not">Görüntü bilgisayardan çıkmaz; sunucuya yalnızca eklem noktası sayıları gider.</p>
+  </section>
+  <section class="sonuc">
+    <h2>En olası 3 tahmin</h2>
+    <div id="kartlar" class="kartlar"><p class="bos">Bir işaret kaydedin.</p></div>
+    <p id="olcum" class="olcum"></p>
+    <h2>Onaylanan ifadeler</h2>
+    <div id="liste" class="liste"><p class="bos">Henüz yok. Doğru tahmine tıklayın.</p></div>
+    <h2>Cümle</h2>
+    <p id="cumle" class="cumle">—</p>
+    <div class="kontrol">
+      <button id="seslendir" disabled>Seslendir</button>
+      <button id="temizle" class="ikincil">Listeyi temizle</button>
+      <span id="sesDurum" class="ipucu"></span>
+    </div>
+  </section>
+</main>
+<section id="sahip" class="sahip">
+  <h2>Proje sahibi test bölümü <span class="ipucu">· kamerasız: kelime seç, veri setinden örnek dene</span></h2>
+  <form id="girisForm" class="satir">
+    <input id="kullanici" name="username" placeholder="Kullanıcı adı" autocomplete="username" required>
+    <input id="sifre" name="password" type="password" placeholder="Şifre" autocomplete="current-password" required>
+    <button type="submit">Giriş</button>
+    <span id="girisDurum" class="ipucu"></span>
+  </form>
+  <div id="testPanel" hidden>
+    <div class="satir">
+      <select id="kelime"></select>
+      <button id="dene">Veri setinden dene</button>
+      <button id="cikis" class="ikincil">Çıkış</button>
+      <span id="sayac" class="ipucu"></span>
+    </div>
+    <div class="satir kayitSatir">
+      <label><input type="checkbox" id="kayitAcik"> Onayladığım <b>kamera</b> kayıtlarını kaydet <span class="ipucu">(yalnızca nokta dizisi, görüntü yok; yerel, modele katılmaz)</span></label>
+      <span id="kayitSayac" class="ipucu"></span>
+      <button id="kayitGeriAl" class="ikincil kucuk">Son kaydı sil</button>
+    </div>
+    <div id="eksikSatir" class="satir" hidden>
+      <span>Doğru ifade kartlarda yoksa:</span><select id="eksikEtiket"></select><button id="eksikKaydet" class="kucuk">Bununla kaydet</button>
+    </div>
+    <div class="testIcerik">
+      <video id="ornekVideo" muted loop playsinline controls></video>
+      <div>
+        <p id="testSonuc" class="testSonuc">Bir kelime seçip “Veri setinden dene”ye basın. Tahmin kartları yukarıda çıkar; doğru olanı onaylayıp cümle kurabilirsiniz.</p>
+        <p class="ipucu">Örnekler AUTSL test bölümünden: eğitimde hiç görülmemiş 6 kişi. Öznitelikler eğitimdeki Python hattıyla çıkarılmış.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<div id="yon2" hidden>
+<main class="yon2">
+  <section>
+    <h2>Söyleyin ya da yazın</h2>
+    <textarea id="girdi" rows="3" placeholder="Örn: Merhaba, hastayım. Doktora ihtiyacım var."></textarea>
+    <div class="kontrol">
+      <button id="konus" class="ikincil" title="Basın, konuşun, bitince tekrar basın (en çok 15 sn). Tanınan metni düzeltebilirsiniz.">🎤 Konuş</button>
+      <button id="cevir">İşarete çevir</button>
+      <span id="y2Durum" class="ipucu"></span>
+    </div>
+    <h2>Eşleşen ifadeler</h2>
+    <div id="parcalar" class="liste"><p class="bos">Metni girip “İşarete çevir”e basın. Sözlükte olmayan kelimeler yazı olarak kalır.</p></div>
+    <p class="ipucu">Sözlük: merhaba, teşekkür ederim, özür dilerim, evet, hayır, hasta, doktor, yardım, tamam, hoşça kal, geçmiş olsun, ilaç.</p>
+  </section>
+  <section>
+    <h2>İşaret</h2>
+    <div class="oynatici">
+      <video id="isaretVideo" muted playsinline></video>
+      <div id="yaziKart" class="yaziKart" hidden></div>
+      <p id="suanki" class="suanki">—</p>
+    </div>
+    <canvas id="iskelet" width="360" height="300"></canvas>
+    <div class="kontrol"><button id="tekrar" class="ikincil" disabled>Baştan oynat</button>
+      <span class="ipucu">Video: AUTSL veri seti (tek işaretçi, yerel ve ders amaçlı) · altında aynı videodan çıkarılan iskelet</span></div>
+  </section>
+</main>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

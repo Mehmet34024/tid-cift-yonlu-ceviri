@@ -1,0 +1,86 @@
+{
+ "mimari": "gru",
+ "epoch": 40,
+ "pencere": 399,
+ "siniflar": [
+  "merhaba",
+  "tesekkur_ederim",
+  "ozur_dilerim",
+  "evet",
+  "hayir",
+  "hasta",
+  "doktor",
+  "yardim",
+  "tamam",
+  "hoscakal",
+  "gecmis_olsun",
+  "ilac",
+  "isaret_yok"
+ ],
+ "ozellik": "temel",
+ "veri": "C:/TID_proje/veriseti_s2.npz",
+ "on_egitim": "C:/TID_proje/modeller/on_egitim_autsl_gru_temel.pt",
+ "ek_veri": "C:/TID_proje/autsl_s2_egitim.npz",
+ "ek_ornek": 2296,
+ "lr": 0.002,
+ "rnn_lr": null,
+ "ek_adet": null,
+ "A_kayit_bazli_gorulen_kisi": {
+  "dogruluk": 0.667,
+  "makro_f1": 0.555,
+  "top3": 0.933,
+  "sozluk_ifadeleri_dogruluk": 0.537,
+  "n": 105,
+  "sinif_basina_recall": {
+   "merhaba": 1.0,
+   "tesekkur_ederim": 0.82,
+   "ozur_dilerim": 0.75,
+   "evet": 0.18,
+   "hayir": 0.0,
+   "hasta": 0.25,
+   "doktor": 0.67,
+   "isaret_yok": 0.75
+  }
+ },
+ "B_kisi_bazli_gorulmeyen_kisi": {
+  "dogruluk": 0.672,
+  "makro_f1": 0.615,
+  "top3": 0.9,
+  "sozluk_ifadeleri_dogruluk": 0.544,
+  "n": 399,
+  "sinif_basina_recall": {
+   "merhaba": 0.67,
+   "tesekkur_ederim": 0.56,
+   "ozur_dilerim": 0.78,
+   "evet": 0.21,
+   "hayir": 0.76,
+   "hasta": 0.53,
+   "doktor": 0.42,
+   "isaret_yok": 0.76
+  }
+ },
+ "C_dis_test_gorulmeyen_kisi": {
+  "dogruluk": 0.885,
+  "makro_f1": 0.878,
+  "top3": 0.982,
+  "sozluk_ifadeleri_dogruluk": 0.911,
+  "n": 340,
+  "sinif_basina_recall": {
+   "merhaba": 1.0,
+   "tesekkur_ederim": 0.82,
+   "ozur_dilerim": 1.0,
+   "evet": 0.8,
+   "hayir": 1.0,
+   "hasta": 1.0,
+   "doktor": 1.0,
+   "yardim": 1.0,
+   "tamam": 1.0,
+   "hoscakal": 0.53,
+   "gecmis_olsun": 0.94,
+   "ilac": 0.88,
+   "isaret_yok": 0.85
+  }
+ },
+ "ek_test": "C:/TID_proje/autsl_s2_test.npz",
+ "tohum": 0
+}

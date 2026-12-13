@@ -1,0 +1,436 @@
+{
+ "tid_merhaba_711-01": {
+  "ifade": "merhaba",
+  "video": "tid_merhaba_711-01",
+  "kare_python": 32,
+  "kare_tarayici": 32,
+  "poz_ort_mutlak_fark": 0.0118,
+  "poz_medyan_mutlak_fark": 0.005,
+  "kayma_medyan": {
+   "-1": 0.0115,
+   "0": 0.005,
+   "1": 0.0107
+  },
+  "el": {
+   "sol": {
+    "python_var": 0.0,
+    "tarayici_var": 0.0,
+    "uyum": 1.0,
+    "ort_mutlak_fark": null
+   },
+   "sag": {
+    "python_var": 0.281,
+    "tarayici_var": 0.281,
+    "uyum": 0.938,
+    "ort_mutlak_fark": 0.0078
+   }
+  },
+  "python_top3": [
+   {
+    "sinif": "merhaba",
+    "olasilik": 0.8485
+   },
+   {
+    "sinif": "evet",
+    "olasilik": 0.0451
+   },
+   {
+    "sinif": "tesekkur_ederim",
+    "olasilik": 0.0199
+   }
+  ],
+  "tarayici_top3": [
+   {
+    "sinif": "merhaba",
+    "olasilik": 0.8067
+   },
+   {
+    "sinif": "evet",
+    "olasilik": 0.0734
+   },
+   {
+    "sinif": "tesekkur_ederim",
+    "olasilik": 0.0175
+   }
+  ],
+  "top1_ayni": true,
+  "dogru_python": true,
+  "dogru_tarayici": true,
+  "istemci": {
+   "delegate": "CPU",
+   "kare_basina_ms": 104.4
+  }
+ },
+ "sts_tesekkur_ederim_135590": {
+  "ifade": "tesekkur_ederim",
+  "video": "sts_tesekkur_ederim_135590",
+  "kare_python": 33,
+  "kare_tarayici": 33,
+  "poz_ort_mutlak_fark": 0.0184,
+  "poz_medyan_mutlak_fark": 0.0061,
+  "kayma_medyan": {
+   "-1": 0.0154,
+   "0": 0.0061,
+   "1": 0.014
+  },
+  "el": {
+   "sol": {
+    "python_var": 0.303,
+    "tarayici_var": 0.242,
+    "uyum": 0.939,
+    "ort_mutlak_fark": 0.0264
+   },
+   "sag": {
+    "python_var": 0.303,
+    "tarayici_var": 0.303,
+    "uyum": 1.0,
+    "ort_mutlak_fark": 0.0282
+   }
+  },
+  "python_top3": [
+   {
+    "sinif": "tesekkur_ederim",
+    "olasilik": 0.9917
+   },
+   {
+    "sinif": "ozur_dilerim",
+    "olasilik": 0.0017
+   },
+   {
+    "sinif": "evet",
+    "olasilik": 0.0014
+   }
+  ],
+  "tarayici_top3": [
+   {
+    "sinif": "tesekkur_ederim",
+    "olasilik": 0.9931
+   },
+   {
+    "sinif": "ozur_dilerim",
+    "olasilik": 0.0015
+   },
+   {
+    "sinif": "evet",
+    "olasilik": 0.0011
+   }
+  ],
+  "top1_ayni": true,
+  "dogru_python": true,
+  "dogru_tarayici": true,
+  "istemci": {
+   "delegate": "CPU",
+   "kare_basina_ms": 95.4
+  }
+ },
+ "sts_ozur_dilerim_135972": {
+  "ifade": "ozur_dilerim",
+  "video": "sts_ozur_dilerim_135972",
+  "kare_python": 29,
+  "kare_tarayici": 29,
+  "poz_ort_mutlak_fark": 0.0166,
+  "poz_medyan_mutlak_fark": 0.0074,
+  "kayma_medyan": {
+   "-1": 0.0122,
+   "0": 0.0074,
+   "1": 0.0111
+  },
+  "el": {
+   "sol": {
+    "python_var": 0.483,
+    "tarayici_var": 0.448,
+    "uyum": 0.966,
+    "ort_mutlak_fark": 0.0278
+   },
+   "sag": {
+    "python_var": 0.517,
+    "tarayici_var": 0.517,
+    "uyum": 1.0,
+    "ort_mutlak_fark": 0.0234
+   }
+  },
+  "python_top3": [
+   {
+    "sinif": "ozur_dilerim",
+    "olasilik": 0.9886
+   },
+   {
+    "sinif": "evet",
+    "olasilik": 0.002
+   },
+   {
+    "sinif": "tesekkur_ederim",
+    "olasilik": 0.0016
+   }
+  ],
+  "tarayici_top3": [
+   {
+    "sinif": "ozur_dilerim",
+    "olasilik": 0.9877
+   },
+   {
+    "sinif": "evet",
+    "olasilik": 0.0022
+   },
+   {
+    "sinif": "tesekkur_ederim",
+    "olasilik": 0.0018
+   }
+  ],
+  "top1_ayni": true,
+  "dogru_python": true,
+  "dogru_tarayici": true,
+  "istemci": {
+   "delegate": "CPU",
+   "kare_basina_ms": 96.8
+  }
+ },
+ "ek2_evet_short_a": {
+  "ifade": "evet",
+  "video": "ek2_evet_short_a",
+  "kare_python": 44,
+  "kare_tarayici": 44,
+  "poz_ort_mutlak_fark": 0.028,
+  "poz_medyan_mutlak_fark": 0.0058,
+  "kayma_medyan": {
+   "-1": 0.0149,
+   "0": 0.0058,
+   "1": 0.0152
+  },
+  "el": {
+   "sol": {
+    "python_var": 1.0,
+    "tarayici_var": 1.0,
+    "uyum": 1.0,
+    "ort_mutlak_fark": 0.0377
+   },
+   "sag": {
+    "python_var": 0.977,
+    "tarayici_var": 0.977,
+    "uyum": 1.0,
+    "ort_mutlak_fark": 0.0355
+   }
+  },
+  "python_top3": [
+   {
+    "sinif": "evet",
+    "olasilik": 0.9431
+   },
+   {
+    "sinif": "isaret_yok",
+    "olasilik": 0.0267
+   },
+   {
+    "sinif": "hasta",
+    "olasilik": 0.0087
+   }
+  ],
+  "tarayici_top3": [
+   {
+    "sinif": "evet",
+    "olasilik": 0.9442
+   },
+   {
+    "sinif": "isaret_yok",
+    "olasilik": 0.0253
+   },
+   {
+    "sinif": "hasta",
+    "olasilik": 0.0088
+   }
+  ],
+  "top1_ayni": true,
+  "dogru_python": true,
+  "dogru_tarayici": true,
+  "istemci": {
+   "delegate": "CPU",
+   "kare_basina_ms": 77
+  }
+ },
+ "ek2_hayir_short": {
+  "ifade": "hayir",
+  "video": "ek2_hayir_short",
+  "kare_python": 21,
+  "kare_tarayici": 21,
+  "poz_ort_mutlak_fark": 0.0198,
+  "poz_medyan_mutlak_fark": 0.0062,
+  "kayma_medyan": {
+   "-1": 0.0138,
+   "0": 0.0062,
+   "1": 0.014
+  },
+  "el": {
+   "sol": {
+    "python_var": 1.0,
+    "tarayici_var": 1.0,
+    "uyum": 1.0,
+    "ort_mutlak_fark": 0.0186
+   },
+   "sag": {
+    "python_var": 1.0,
+    "tarayici_var": 1.0,
+    "uyum": 1.0,
+    "ort_mutlak_fark": 0.0177
+   }
+  },
+  "python_top3": [
+   {
+    "sinif": "hayir",
+    "olasilik": 0.9398
+   },
+   {
+    "sinif": "hasta",
+    "olasilik": 0.0182
+   },
+   {
+    "sinif": "tamam",
+    "olasilik": 0.0103
+   }
+  ],
+  "tarayici_top3": [
+   {
+    "sinif": "hayir",
+    "olasilik": 0.9338
+   },
+   {
+    "sinif": "hasta",
+    "olasilik": 0.02
+   },
+   {
+    "sinif": "tamam",
+    "olasilik": 0.011
+   }
+  ],
+  "top1_ayni": true,
+  "dogru_python": true,
+  "dogru_tarayici": true,
+  "istemci": {
+   "delegate": "CPU",
+   "kare_basina_ms": 82.6
+  }
+ },
+ "ek3_gun88_hasta": {
+  "ifade": "hasta",
+  "video": "ek3_gun88_hasta",
+  "kare_python": 19,
+  "kare_tarayici": 19,
+  "poz_ort_mutlak_fark": 0.0679,
+  "poz_medyan_mutlak_fark": 0.0233,
+  "kayma_medyan": {
+   "-1": 0.0327,
+   "0": 0.0233,
+   "1": 0.0299
+  },
+  "el": {
+   "sol": {
+    "python_var": 1.0,
+    "tarayici_var": 1.0,
+    "uyum": 1.0,
+    "ort_mutlak_fark": 0.0747
+   },
+   "sag": {
+    "python_var": 0.579,
+    "tarayici_var": 0.579,
+    "uyum": 1.0,
+    "ort_mutlak_fark": 0.165
+   }
+  },
+  "python_top3": [
+   {
+    "sinif": "hasta",
+    "olasilik": 0.9341
+   },
+   {
+    "sinif": "doktor",
+    "olasilik": 0.0353
+   },
+   {
+    "sinif": "evet",
+    "olasilik": 0.0069
+   }
+  ],
+  "tarayici_top3": [
+   {
+    "sinif": "hasta",
+    "olasilik": 0.9251
+   },
+   {
+    "sinif": "doktor",
+    "olasilik": 0.0444
+   },
+   {
+    "sinif": "evet",
+    "olasilik": 0.007
+   }
+  ],
+  "top1_ayni": true,
+  "dogru_python": true,
+  "dogru_tarayici": true,
+  "istemci": {
+   "delegate": "CPU",
+   "kare_basina_ms": 116.7
+  }
+ },
+ "ek3_saglik_terimleri1": {
+  "ifade": "doktor",
+  "video": "ek3_saglik_terimleri1",
+  "kare_python": 56,
+  "kare_tarayici": 56,
+  "poz_ort_mutlak_fark": 0.0675,
+  "poz_medyan_mutlak_fark": 0.0234,
+  "kayma_medyan": {
+   "-1": 0.0315,
+   "0": 0.0234,
+   "1": 0.0323
+  },
+  "el": {
+   "sol": {
+    "python_var": 0.875,
+    "tarayici_var": 0.821,
+    "uyum": 0.911,
+    "ort_mutlak_fark": 0.0603
+   },
+   "sag": {
+    "python_var": 0.446,
+    "tarayici_var": 0.357,
+    "uyum": 0.911,
+    "ort_mutlak_fark": 0.1117
+   }
+  },
+  "python_top3": [
+   {
+    "sinif": "doktor",
+    "olasilik": 0.9154
+   },
+   {
+    "sinif": "isaret_yok",
+    "olasilik": 0.0495
+   },
+   {
+    "sinif": "merhaba",
+    "olasilik": 0.0077
+   }
+  ],
+  "tarayici_top3": [
+   {
+    "sinif": "isaret_yok",
+    "olasilik": 0.7468
+   },
+   {
+    "sinif": "doktor",
+    "olasilik": 0.1625
+   },
+   {
+    "sinif": "tesekkur_ederim",
+    "olasilik": 0.0256
+   }
+  ],
+  "top1_ayni": false,
+  "dogru_python": true,
+  "dogru_tarayici": false,
+  "istemci": {
+   "delegate": "CPU",
+   "kare_basina_ms": 109.6
+  }
+ }
+}

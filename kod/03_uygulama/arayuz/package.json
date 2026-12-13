@@ -1,0 +1,16 @@
+{
+  "name": "tid-arayuz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node kopyala_wasm.mjs",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.4.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.2"
+  }
+}
