@@ -19,7 +19,7 @@ from pydantic import BaseModel
 
 from cikarim import Tanima, VERI, KOK, oz
 
-app = FastAPI(title="TİD Çeviri")
+app = FastAPI(title="İşmar · elin lisanı")
 TANIMA = Tanima()
 MODEL_DOSYALARI = {"holistic_landmarker.task", "hand_landmarker.task"}
 SONUC = os.path.join(KOK, "sonuclar")
@@ -117,7 +117,7 @@ def karsilastir(k: Karsilastir):
 
 
 # ---- Proje sahibi test bölümü: kamerasız, kelime seçip veri setinden örnek dene ----
-# Veri: autsl_s2_test.npz = AUTSL test bölümü (eğitimde HİÇ görülmeyen 6 kişi), 13 sınıfın hepsi; öznitelikler eğitim hattından.
+# Veri: autsl_s3_test.npz (ya da s2) = AUTSL test bölümü (eğitimde HİÇ görülmeyen 6 kişi), sözlüğün tüm sınıfları; öznitelikler eğitim hattından.
 # Video: aynı örneğin AUTSL.zip içindeki renkli videosu (yalnızca gösterim; yerel, kapalı kullanım).
 import secrets, threading, zipfile
 from fastapi import Header, Query
@@ -125,7 +125,8 @@ import sifre as _sifre
 
 _OTURUM, _HATALI = {}, {"sayi": 0, "kilit": 0.0}
 OTURUM_SN = 8 * 3600
-_TEST = np.load(os.path.join(VERI, "autsl_s2_test.npz"))
+_TEST = next(t for t in (np.load(os.path.join(VERI, f)) for f in ("autsl_s3_test.npz", "autsl_s2_test.npz") if os.path.exists(os.path.join(VERI, f)))
+             if [str(c) for c in t["siniflar"]] == TANIMA.siniflar)   # modelin sözlüğüne uyan test verisi (s3: 24 ifade, s2: 12)
 _TEST_X, _TEST_Y, _TEST_ORNEK = _TEST["X"], _TEST["y"], [s.split("__", 1)[1] for s in _TEST["segment"]]
 _TEST_KISI = list(_TEST["grup"])
 assert [str(c) for c in _TEST["siniflar"]] == TANIMA.siniflar, "test verisi sınıfları modelle uyuşmuyor"

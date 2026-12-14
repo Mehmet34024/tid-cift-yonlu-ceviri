@@ -9,7 +9,8 @@ KALIP = [
     (("hoşça", "kal"), "hoscakal"), (("güle", "güle"), "hoscakal"),
     (("teşekkür", "eder"), "tesekkur_ederim"), (("sağ", "ol"), "tesekkur_ederim"),
     (("özür", "dile"), "ozur_dilerim"), (("kusura", "bakma"), "ozur_dilerim"),
-    (("yardım", "et"), "yardim"), (("yardım", "eder"), "yardim"),
+    (("yardım", "et"), "yardim"), (("yardım", "eder"), "yardim"), (("yardım", "ed"), "yardim"),
+    (("afiyet", "olsun"), "afiyet_olsun"), (("memnun", "ol"), "memnun_olmak"),
 ]
 # Tek kelime kökleri: kök -> sınıf. Kelime kökle başlamalı, kalan kısım <= EK_EN_FAZLA harf olmalı.
 KOK = {
@@ -24,9 +25,16 @@ KOK = {
     "tamam": "tamam", "olur": "tamam", "peki": "tamam",
     "görüşürüz": "hoscakal", "hoşçakal": "hoscakal",   # Whisper bitişik yazıyor (WER ölçümünde bulundu)
     "ilaç": "ilac", "ilac": "ilac",   # ilacı, ilaca: ç -> c yumuşaması
+    # Sözlük 3 (14.12.2026)
+    "hastane": "hastane", "eczane": "eczane", "tuvalet": "tuvalet",
+    "acık": "acikmak", "yorgun": "yorgun", "yorul": "yorgun",
+    "bekle": "beklemek", "bekli": "beklemek",   # bekliyorum: e -> i daralması
+    "anne": "anne", "baba": "baba", "afiyet": "afiyet_olsun", "memnun": "memnun_olmak",
+    "nerede": "nerede", "nerde": "nerede", "kaza": "kaza",
 }
 # Kökle başlayan ama anlamı farklı kelimeler (önek eşleşmesini engeller)
-ISTISNA = ("hastane", "tamamen", "tamamla", "yardımcı", "hayırlı", "olursa", "olurdu", "selamet")
+ISTISNA = ("tamamen", "tamamla", "yardımcı", "hayırlı", "olursa", "olurdu", "selamet",
+           "acıklı", "anneanne", "babaanne", "kazan", "kazak", "beklenti", "beklenmedik")   # hastane artık kendi işareti
 EK_EN_FAZLA = 7
 
 
@@ -64,8 +72,7 @@ if __name__ == "__main__":   # birim testleri: python eslestir.py
         "Merhaba, hastayım. Doktora ihtiyacım var.": ["merhaba", "hasta", "doktor", None, None],
         "Geçmiş olsun, ilacını aldın mı?": ["gecmis_olsun", "ilac", None, None],
         "Çok teşekkür ederim, hoşça kalın": [None, "tesekkur_ederim", "hoscakal"],
-        "Hastaneye gitmem lazım": [None, None, None],
-        "Tamamen iyiyim, sağ olun": [None, None, "tesekkur_ederim"],
+                "Tamamen iyiyim, sağ olun": [None, None, "tesekkur_ederim"],
         "Yardım eder misiniz? İMDAT": ["yardim", None, "yardim"],
         "Kusura bakmayın, HAYIR istemiyorum": ["ozur_dilerim", "hayir", None],
         "Doktor'a ilaç yazdırdım": ["doktor", "ilac", None],
@@ -73,6 +80,15 @@ if __name__ == "__main__":   # birim testleri: python eslestir.py
         "Özür dilerim, yardımcı olamam": ["ozur_dilerim", None, None],
         "Hoşçakal. Kendine iyi bak.": ["hoscakal", None, None, None],
         "Hoşçakalın arkadaşlar": ["hoscakal", None],
+        "Hastaneye gitmem lazım": ["hastane", None, None],
+        "Eczane nerede?": ["eczane", "nerede"],
+        "Tuvalet nerde": ["tuvalet", "nerede"],
+        "Çok acıktım ve yoruldum": [None, "acikmak", None, "yorgun"],
+        "Lütfen bekleyin, annem ve babam geliyor": [None, "beklemek", "anne", None, "baba", None],
+        "Afiyet olsun, tanıştığımıza memnun oldum": ["afiyet_olsun", None, "memnun_olmak"],
+        "Kaza oldu, yardım edin": ["kaza", None, "yardim"],
+        "Yarışı kazandım, anneannem acıklı film izledi": [None, None, None, None, None, None],
+        "Bekliyorum": ["beklemek"],
     }
     hata = 0
     for m, bek in ORNEK.items():

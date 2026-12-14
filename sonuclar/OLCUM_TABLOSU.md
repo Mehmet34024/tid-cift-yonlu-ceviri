@@ -30,6 +30,22 @@ Model: MediaPipe Holistic eklem noktaları → GRU, AUTSL ön eğitimi + ince ay
 
 **Canlı kamera:** Proje sahibi (işaret dili bilmiyor; veri seti örneğini taklit etti) merhaba ve hasta işaretlerinde ilk tahminde doğru sonuç aldı. n = 2, istatistik değil; yalnızca uçtan uca çalıştığını gösterir.
 
+### Kötü koşul deneyi ve yeni demo (14.12.2026)
+Sözlük 3: 25 sınıf (24 ifade + işaret_yok). C_bozuk = C test videolarının yapay bozulmuş kopyası (karanlık / düşük çözünürlük / JPEG sıkıştırma / loş webcam; el bulunma %91 → %54). Karma eğitim = orijinal + bozuk AUTSL eğitim örnekleri (4.019 → 8.038). Tek model satırları 5 tohum ort ± std; ortak karar = olasılık ortalaması (tek sayı). Dosyalar: `sonuclar/tohum/gru_s3b_*`.
+
+| Model | C | C_bozuk | B | B sözlük |
+|---|---|---|---|---|
+| Normal (tek) | 0,921 ± 0,012 | 0,649 ± 0,005 | 0,674 ± 0,007 | 0,531 |
+| Karma (tek) | 0,902 ± 0,008 | 0,704 ± 0,009 | 0,634 ± 0,015 | 0,488 |
+| Karma + güçlü artırma (tek) | 0,903 ± 0,008 | 0,707 ± 0,011 | 0,639 ± 0,010 | 0,511 |
+| Normal ×5 ortak karar | 0,937 | 0,653 | 0,687 | 0,537 |
+| **Normal ×5 + karma ×5 ortak karar** | **0,926** | **0,732** | **0,697** | 0,537 |
+| Normal ×5 + güçlü karma ×5 | 0,934 | 0,736 | 0,682 | 0,525 |
+
+- C_bozuk kelime doğruluğu (işaret_yok hariç): normal 0,597 → karma 0,769.
+- Birleşim test sonuçlarına bakılarak seçildi; sayı biraz iyimser olabilir.
+- **Demoya alındı:** normal ×5 + karma ×5, tüm veriyle yeniden eğitildi (`C:\TID_proje\modeller\gru_tid_topluluk\`). Uygulama hattıyla ölçüm: C 0,919 · C_bozuk 0,727; tek üyeler C 0,895–0,928. Model süresi ~21 ms (10 model, 3 pencere). Yukarıdaki tablo (sözlük 2, tek model) önceki demodur; yedek `C:\TID_proje\yedek_sozluk2_20261214`.
+
 ## 3. Ses / Metin → İşaret (Yön 2)
 
 Ses tanıma: faster-whisper small, CPU int8, Türkçe, VAD açık, `temperature=0.0` (13.12.2026 akşamından itibaren; önceki turlar varsayılan ayarla yapıldı), internetsiz. Eşleme: kök + çok kelimeli kalıp sözlüğü (`eslestir.py`, birim test 12/12).
@@ -82,7 +98,7 @@ Whisper çıktıdan emin olmadığında (düşük olasılık veya kendini tekrar
 
 ## 4. Sınırlar (sunumda söylenecek)
 
-- **Kişi çeşitliliği:** C'nin %92'si stüdyo koşulunda (AUTSL), webcam değil. Kendi verimizde görülmeyen kişide %67. Öneri hedefi olan "her ortamda %85" kanıtlanmadı.
+- **Kişi çeşitliliği:** C'nin %92'si stüdyo koşulunda (AUTSL), webcam değil. Kendi verimizde görülmeyen kişide %67. Öneri hedefi olan "her ortamda %85" kanıtlanmadı. Eğitim ayarlarıyla (veri artırma, sınıf dengeleme, ek veri ağırlığı, 5 modelin ortak kararı; 5'er tohum) B genel doğruluğu %68–69'u geçmedi; gerçek koşul (zayıf ışık, farklı kamera ve açı) başarısını yalnızca farklı ortamlardan çok daha fazla kişinin verisi yükseltir. Projenin en büyük sınırı budur.
 - **Kapsam:** 12 ifade (öneri 50). Yön 2'de sözlük dışı kelimeler yazı kartı olarak gösteriliyor.
 - **WER:** Tek konuşmacı, 10'ar cümle; 4 normal oda turu (SNR 26–30 dB), 1 ağır gürültü turu (SNR 12–23 dB) ve 2 sentetik tur. Genelleme yapılamaz. dB değerleri mikrofona göre (dBFS); kalibre mikrofon olmadığı için ses basıncı (dB SPL) değil.
 - **Yanıt süreleri:** Tek makinede ölçüldü (RTX 4050'li dizüstü, işlemler CPU'da). Yön 1 süresi tek uçtan uca ölçüm.

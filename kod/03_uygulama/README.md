@@ -9,7 +9,7 @@ powershell -ExecutionPolicy Bypass -File baslat.ps1
 ```
 `kur.ps1`: `C:\TID_proje\venv` ortamını kurar (`requirements.txt`), arayüzü `npm ci` ve `npm run build` ile derler.
 `baslat.ps1`: http://127.0.0.1:8000 adresinde tek bir FastAPI süreci açar; arayüz, API ve MediaPipe model dosyaları aynı porttan sunulur.
-Gereken model dosyaları: `C:\TID_proje\modeller\{holistic_landmarker.task, hand_landmarker.task, gru_tid.pt}`. Demo internetsiz çalışır: WASM paketin içinden gelir, Türkçe ses Windows'un yerel "Microsoft Tolga" sesidir. Ses → metin için `C:\TID_proje\modeller\whisper-small\` (Systran/faster-whisper-small, 486 MB; yoksa `/api/ses` 503 döner, gerisi çalışır).
+Gereken model dosyaları: `C:\TID_proje\modeller\{holistic_landmarker.task, hand_landmarker.task}` ve tanıma modeli: `gru_tid_topluluk\*.pt` (varsa 10 modelin ortak kararı; yoksa tek model `gru_tid.pt`; `TID_MODEL` ortam değişkeniyle seçilebilir). Demo internetsiz çalışır: WASM paketin içinden gelir, Türkçe ses Windows'un yerel "Microsoft Tolga" sesidir. Ses → metin için `C:\TID_proje\modeller\whisper-small\` (Systran/faster-whisper-small, 486 MB; yoksa `/api/ses` 503 döner, gerisi çalışır).
 Tarayıcı olarak Chrome kullanın (kamera izni gerekir).
 
 ## Akış

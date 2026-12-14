@@ -1,4 +1,6 @@
-# TİD Çeviri Prototipi: Ne Yaptık, Nasıl Yaptık?
+# İşmar (elin lisanı): TİD Çeviri Prototipi: Ne Yaptık, Nasıl Yaptık?
+
+**Uygulamanın adı:** *İşmar*, eski Türkçede el, kaş ya da göz hareketiyle yapılan işaret demek ("işmar etmek" = işaretle anlatmak). Slogan *elin lisanı*: uygulama elin dilini konuşulan dile, konuşulan dili elin diline çeviriyor.
 
 Sunumda "bunu nasıl yaptınız?" sorusuna cevap vermek için hazırlandı. Ölçüm ayrıntıları: `sonuclar/OLCUM_TABLOSU.md`. (Video kaynak listesi ve çalışma günlüğü, üçüncü kişi bilgisi içerdiği için depoda yoktur.)
 
@@ -213,7 +215,7 @@ Görülmeyen kişi sonuçları (ilk deneme tek çalıştırma, ötekiler 5 tohum
 
 Proje kuralı "önce veri, sonra mimari" idi. Asıl sıçramayı mimari değil, **daha çok kişi ve daha çok örnek** getirdi.
 
-### Demo modelinin sonucu (sözlük 2, tek eğitim)
+### Önceki demo modelinin sonucu (sözlük 2, tek eğitim; 14.12.2026'dan beri demo Sözlük 3 + 10 model ortak karar, aşağıdaki "Kötü koşullar" bölümü)
 | | C: AUTSL görülmeyen kişi | B: YouTube görülmeyen kişi | A: YouTube görülen kişi |
 |---|---|---|---|
 | İlk tahmin doğruluğu | **%92,1** | %67,4 | %64,8 |
@@ -230,6 +232,7 @@ Proje kuralı "önce veri, sonra mimari" idi. Asıl sıçramayı mimari değil, 
 
 **Dürüst sınırlar:**
 1. **Kayıt koşulu farklı:** AUTSL stüdyoda, sabit arka planla çekilmiş. YouTube verisinde (B) başarı %67'ye düşüyor. Gerçek webcam kullanımında da düşüş beklenir.
+   Asıl önemli olan bu sayıdır: uygulamayı kullanacak kişi zayıf ışıkta, farklı açıda, farklı kamerayla işaret yapacak. Bu sayıyı eğitim ayarlarıyla yükseltmeyi denedik (veri artırma, sınıf dengeleme, ek veri ağırlığı, 5 modelin ortak kararı; her biri 5 tohum): genel doğruluk %68–69'da kaldı, farklar ölçüm oynaması içinde. Bu sayıyı ancak **farklı ortamlardan çok daha fazla kişinin verisi** yükseltir; bu projenin en büyük sınırı ve ilk gelecek çalışmasıdır. Sonradan yaptığımız bozuk görüntü deneyi için: aşağıdaki "Kötü koşullar için ne yaptık?" bölümü.
 2. **"Evet" YouTube verisinde neredeyse hiç tanınmıyor (0,16).** "Doktor" da zayıf (0,33). Bu kelimelerin YouTube'daki biçimi AUTSL'dekinden farklı olabilir. TİD'de bölgesel ve kişisel biçim farkları var.
 3. **B sonucu eskisiyle doğrudan kıyaslanamaz:** Sözlük 2'de B daha az kelimeyi ölçüyor ve "işaret yok" payı daha büyük.
 4. **LSTM karşılaştırması:** İlk sözlükte yapıldı, GRU daha iyi çıktı. Sözlük 2'de yalnız GRU eğitildi.
@@ -238,6 +241,47 @@ Proje kuralı "önce veri, sonra mimari" idi. Asıl sıçramayı mimari değil, 
 1. Evet, tamam ve doktor için farklı kişilerden ek veri.
 2. TurkSign446 ve BosphorusSign22k erişimi gelirse ek kişiler.
 3. Sağır kullanıcılarla canlı kamera testi (proje sahibi işaret dili bilmediği için yapılamadı).
+
+### Kötü koşullar için ne yaptık? (14.12.2026)
+**Sorun:** Stüdyo görüntüsünde (C) %92, gerçek ortamda (B, YouTube) %67. Uygulamayı kullanacak kişi zayıf ışıkta, düşük kaliteli kamerayla işaret yapacak. Bu yüzden asıl önemli sayı kötü koşuldaki doğruluk. Hedefimiz bunu en az %70'e çıkarmaktı.
+
+**Ne yaptık (sırasıyla):**
+1. **Eğitim ayarları** (her biri 5 tohum): güçlü veri artırma (döndürme, ölçekleme, bir eli birkaç kare silme, hız değiştirme), sınıf dengeleme, AUTSL örneklerinin ağırlığını azaltma. B genel doğruluk %67–69'da kaldı; farklar ölçüm oynaması içinde. Hiçbiri tek başına hedefe ulaştırmadı.
+2. **Sözlüğü 12'den 24 ifadeye büyüttük (Sözlük 3).** AUTSL'de 226 kelimenin her birini ölçtük, en iyi tanınan (%86 ve üstü) 12 yeni kelimeyi seçtik: hastane, eczane, tuvalet, acıkmak, yorgun, beklemek, anne, baba, afiyet olsun, memnun olmak, nerede, kaza. Sınıf neredeyse iki katına çıktığı hâlde doğruluk korundu: C %92,1, B %67,4. (Rastgele tahmin 25 sınıfta %4.)
+3. **Bozuk görüntü üretimi.** AUTSL videolarını dört kötü koşulda yeniden işledik ve eklem noktalarını yeniden çıkardık:
+   - karanlık (parlaklık düşürme, gamma, kamera gürültüsü),
+   - düşük çözünürlük (120–220 piksele küçültüp bulanıklaştırma),
+   - ağır sıkıştırma (JPEG kalite 12–30),
+   - loş webcam (üçü birlikte, hafif).
+
+   Her video için bozma ayarı rastgele ama tekrarlanabilir seçildi. Bozuk görüntüde el bulunma oranı %91'den %54'e düştü; yani gerçekten zor bir test. Bu işlemle **eğitim verisi iki katına çıktı** (4.019 → 8.038 örnek). Test için de aynı 6 görülmeyen kişinin bozuk kopyasını hazırladık (**C_bozuk**).
+4. **Karma eğitim:** Modeli orijinal ve bozuk örneklerle birlikte eğittik.
+5. **Ortak karar (topluluk):** Normal eğitilmiş 5 model ile karma eğitilmiş 5 modelin olasılıklarının ortalamasını aldık.
+
+**Sonuçlar** (Sözlük 3, görülmeyen kişi; tek model satırları 5 tohum ortalaması):
+
+| Model | C: stüdyo | C_bozuk: kötü görüntü | B: YouTube |
+|---|---|---|---|
+| Başlangıç: normal eğitim, tek model | %92,1 ± 1,2 | %64,9 ± 0,5 | %67,4 ± 0,7 |
+| Karma eğitim, tek model | %90,2 ± 0,8 | %70,4 ± 0,9 | %63,4 ± 1,5 |
+| Karma + güçlü artırma, tek model | %90,3 ± 0,8 | %70,7 ± 1,1 | %63,9 ± 1,0 |
+| Normal, 5 modelin ortak kararı | %93,7 | %65,3 | %68,7 |
+| **Normal 5 + karma 5, 10 modelin ortak kararı** | **%92,6** | **%73,2** | **%69,7** |
+
+**Ne öğrendik?**
+- Bozuk görüntüyle eğitim, kötü koşul doğruluğunu **+5,5 puan** artırdı. Kötü görüntüdeki **kelime** doğruluğu ise %60'tan %77'ye çıktı. Yani yöntem amaçladığı yerde işe yarıyor.
+- Tek başına ise bir bedeli var: B (YouTube) 4 puan düştü. Model bozuk örneklere uyum sağlarken net görüntüdeki inceliği biraz kaybediyor.
+- **İkisini birlikte kullanmak bu bedeli kaldırdı.** Normal modeller net görüntüde, karma modeller kötü görüntüde güçlü. 10 model ortak karar verince üç ölçümün üçü de başlangıçtan iyi oldu: kötü görüntü %64,9 → %73,2 (+8,3), YouTube %67,4 → %69,7 (+2,3), stüdyo %92,1 → %92,6.
+- Karma ile güçlü artırmanın birleşimi ek kazanç getirmedi.
+
+**Dürüst notlar:**
+- YouTube doğruluğu %69,7. **%70 hedefine çok yaklaştık ama geçmedik.** Kötü görüntü testinde %70'i geçtik (%73,2).
+- C_bozuk **yapay** bozmayla elde edildi. Gerçek webcam hatalarının hepsini (açı, arka plan, hareket bulanıklığı) kapsamaz.
+- Ortak kararın birleşimini test sonuçlarına bakarak seçtik. Bu nedenle sayı biraz iyimser olabilir; ortak kararın tek sayısı var, tohum oynaması yok.
+- Bir hile kullanmadık. Örneğin "işaret yok" eşiğini kaydırmak B genel doğruluğunu %70,8'e çıkarıyordu ama kelime doğruluğunu düşürüyordu; bunu reddettik.
+- **Demo uygulamasına alındı (14.12.2026):** 10 model (5 normal + 5 karma) tüm veriyle yeniden eğitildi; sunucu artık bu 10 modelin ortak kararını veriyor. Uygulamanın kendi hattından ölçüm: C %91,9, C_bozuk %72,7 (önceki demo modeli: 12 ifade, C %92,1). Yanıt süresi: 10 model için ~21 ms. Yön 2'ye 12 yeni kelimenin işaret videosu, kelime eşlemesi ve cümle şablonları ("Hastane nerede?", "Kaza oldu, yardım edin.") eklendi. Eski model yedekte (`C:\TID_proje\yedek_sozluk2_20261214`).
+
+**Sonuç:** Eğitim yöntemiyle kötü koşul doğruluğunu belirgin biçimde artırdık. YouTube'daki gerçek koşul sayısını ise ancak sınırlı oranda yükseltebildik. Bunu daha da yükseltecek şey, farklı ortamlardan çok daha fazla kişinin gerçek verisidir.
 
 ---
 
@@ -264,7 +308,7 @@ Tek bir Python sunucusu (FastAPI) ve tarayıcıda çalışan tek sayfalık aray�
 
 | Öneri hedefi | Ölçülen | Durum |
 |---|---|---|
-| İşaret tanıma ilk tahmin ≥ %85 | %92,1 (AUTSL, görülmeyen kişi) · %67,4 (YouTube, görülmeyen kişi) | AUTSL'de tutuyor, YouTube'da tutmuyor |
+| İşaret tanıma ilk tahmin ≥ %85 | Demo (24 ifade, 10 model): %92,6 stüdyo · %73,2 kötü görüntü · %69,7 YouTube (görülmeyen kişi) | Stüdyoda tutuyor, YouTube ve kötü görüntüde tutmuyor |
 | Yön 1 yanıt < 3 sn (onay hariç) | 123 ms | Tutuyor |
 | Ses → metin < 4 sn | ~1,1 sn; ağır gürültüdeki 5,3 sn'lik aşım bir ayarla giderildi (sentetik testte en çok 3,7 sn) | Tutuyor |
 | Mini WER | Normal oda %7,6, sözlük 51/52 · Ağır gürültü %32,6, sözlük 8/13 | Ölçüldü |

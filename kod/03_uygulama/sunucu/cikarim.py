@@ -12,7 +12,11 @@ import ozellik_cikar_v2 as oz          # noqa: E402
 import veri_seti as vs                 # noqa: E402
 
 VERI = os.environ.get("TID_VERI", r"C:\TID_proje")
-MODEL_YOLU = os.environ.get("TID_MODEL", os.path.join(VERI, "modeller", "gru_tid.pt"))
+# Varsayılan: modeller/gru_tid_topluluk/*.pt varsa hepsinin ortak kararı (olasılık ortalaması), yoksa tek model gru_tid.pt.
+# Eski tek modele dönmek için: TID_MODEL=C:\TID_proje\modeller\gru_tid.pt (ya da topluluk klasörünün adını değiştir).
+_TOPLULUK = os.path.join(VERI, "modeller", "gru_tid_topluluk")
+MODEL_YOLU = os.environ.get("TID_MODEL", _TOPLULUK if os.path.isdir(_TOPLULUK) and any(f.endswith(".pt") for f in os.listdir(_TOPLULUK))
+                            else os.path.join(VERI, "modeller", "gru_tid.pt"))
 HEDEF_FPS = oz.HEDEF_FPS
 torch.set_num_threads(2)
 
@@ -32,12 +36,19 @@ class Net(nn.Module):
 
 class Tanima:
     def __init__(s, yol=MODEL_YOLU):
-        d = torch.load(yol, weights_only=False, map_location="cpu")
-        s.siniflar = [str(c) for c in d["siniflar"]]
-        s.sutunlar = list(d["sutunlar"]); s.T = int(d["T"])
-        s.net = Net(d["mimari"], len(s.sutunlar), len(s.siniflar))
-        s.net.load_state_dict(d["state"]); s.net.eval()
-        s.bilgi = {"model": os.path.basename(yol), "mimari": d["mimari"], "ozellik": d.get("ozellik"), "T": s.T,
+        dosyalar = sorted(os.path.join(yol, f) for f in os.listdir(yol) if f.endswith(".pt")) if os.path.isdir(yol) else [yol]
+        s.netler = []
+        for f in dosyalar:
+            d = torch.load(f, weights_only=False, map_location="cpu")
+            ozet = ([str(c) for c in d["siniflar"]], list(d["sutunlar"]), int(d["T"]))
+            if not s.netler:
+                s.siniflar, s.sutunlar, s.T = ozet
+            elif ozet != (s.siniflar, s.sutunlar, s.T):
+                raise ValueError(f"topluluk üyeleri uyuşmuyor: {f}")
+            net = Net(d["mimari"], len(s.sutunlar), len(s.siniflar)); net.load_state_dict(d["state"]); net.eval()
+            s.netler.append(net)
+        s.bilgi = {"model": os.path.basename(yol) + (f" ({len(dosyalar)} model ortak karar)" if len(dosyalar) > 1 else ""),
+                   "model_sayisi": len(dosyalar), "mimari": d["mimari"], "ozellik": d.get("ozellik"), "T": s.T,
                    "siniflar": s.siniflar, "fps": HEDEF_FPS}
         s.olasilik([np.zeros((s.T, oz.DIM), np.float32)])   # ısınma: ilk istekte ~200 ms ek gecikme olmasın (ölçüldü)
 
@@ -89,7 +100,7 @@ class Tanima:
     @torch.no_grad()
     def olasilik(s, W):
         x = torch.tensor(np.stack(W)[:, :, s.sutunlar], dtype=torch.float32)
-        return torch.softmax(s.net(x), 1).mean(0).numpy()
+        return np.mean([torch.softmax(n(x), 1).mean(0).numpy() for n in s.netler], 0)   # pencereler ve modeller üzerinden ortalama
 
     def tahmin(s, kareler, izgara_uygula=True):
         t0 = time.perf_counter()

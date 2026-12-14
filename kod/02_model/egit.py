@@ -29,6 +29,14 @@ RNN_LR = _secenek("--rnn-lr")         # ön eğitilmiş rnn katmanları için ay
 EK_ADET = _secenek("--ek-adet")       # her epoch'ta ek veriden rastgele bu kadar örnek (yoksa hepsi) -> ek veri kendi verimizi bastırmasın
 EK_TEST = _secenek("--ek-test")       # dış TEST verisi (.npz; ör. autsl_s2_test.npz = AUTSL'nin görülmeyen 6 kişisi): C protokolü
                                       # = tüm kendi verimiz + ek veriyle eğit, bu kümede ölç (eğitime HİÇ girmez)
+EK_TEST_BOZUK = _secenek("--ek-test-bozuk")   # isteğe bağlı 2. dış test (aynı örneklerin kötü koşul benzetimli hâli; autsl_bozuk.py): C_bozuk
+MODEL_CIKTI = _secenek("--model-cikti")   # tohum çalıştırmasında son modeli (tüm veri) bu .pt yoluna da kaydet (topluluk üyeleri için)
+PROTOKOL = _secenek("--protokol", "ABC")   # ör. "BC": A atlanır (deney süresini kısaltır; ölçülen protokoller değişmez)
+OLASILIK = "--olasilik" in sys.argv       # tohum çalıştırmasında B ve C olasılıklarını .npz yaz (topluluk/karışıklık analizi)
+if OLASILIK: sys.argv.remove("--olasilik")
+ARTIRMA = _secenek("--artirma", "eski")    # eski | guclu (dönme, eksen ölçeği, kayma, zaman bükme, el düşürme)
+SINIF_AGIRLIK = _secenek("--sinif-agirlik", "kok")   # kok (varsayılan: (max/n)^0.5) | tam ((max/n)^1) | yok
+EK_AGIRLIK = float(_secenek("--ek-agirlik", "1"))  # ek (dış) veri örneklerinin kayıptaki ağırlığı
 MIMARI = sys.argv[1] if len(sys.argv) > 1 else "gru"
 EPOCH = int(sys.argv[2]) if len(sys.argv) > 2 else 40
 _t = int(TOHUM or 0); torch.manual_seed(_t); np.random.seed(_t); torch.set_num_threads(4)
@@ -58,6 +66,12 @@ if EK_TEST:                      # dış test verisi X'in en sonuna eklenir; yal
     _T = np.load(EK_TEST); assert list(_T["siniflar"]) == SIN, "ek test verisinin sınıf listesi farklı"
     TEST_IDX = np.arange(len(X), len(X) + len(_T["y"])); Y_TEST = _T["y"]
     X = np.ascontiguousarray(np.concatenate([X, _T["X"][:, :, OZ_SUTUN[OZELLIK]].astype(X.dtype)]))
+TEST2_IDX, Y_TEST2 = np.array([], int), np.array([], int)
+if EK_TEST_BOZUK:
+    assert EK_TEST, "--ek-test-bozuk yalnızca --ek-test ile birlikte"
+    _T2 = np.load(EK_TEST_BOZUK); assert list(_T2["siniflar"]) == SIN, "bozuk test verisinin sınıf listesi farklı"
+    TEST2_IDX = np.arange(len(X), len(X) + len(_T2["y"])); Y_TEST2 = _T2["y"]
+    X = np.ascontiguousarray(np.concatenate([X, _T2["X"][:, :, OZ_SUTUN[OZELLIK]].astype(X.dtype)]))
 
 def _ayna_tablosu(sutunlar):
     """Aynalama: hedef sütun i <- kaynak sütun P[i], işaret S[i]. Tam 316'lık tablodan seçili sütunlara indirgenir."""
@@ -83,6 +97,25 @@ def arttir(W):
     idx = np.clip((np.arange(len(W)) * f).astype(int), 0, len(W) - 1)
     return W[idx].astype(np.float32)
 
+NOKTA_SUTUN = min(len(OZ_SUTUN[OZELLIK]), 201)   # ilk 201 sütun = 67 nokta x 3 (beden 25 + sol el 21 + sağ el 21)
+def arttir_guclu(W):
+    if np.random.rand() < 0.3: W = aynala(W)
+    W = W.copy(); P = W[:, :NOKTA_SUTUN].reshape(len(W), -1, 3); dolu = np.abs(P).sum(2, keepdims=True) > 0   # eksik el = sıfır, sıfır kalsın
+    a = np.deg2rad(np.random.uniform(-15, 15)); c, s = np.cos(a), np.sin(a)
+    x, yy = P[..., 0].copy(), P[..., 1].copy(); P[..., 0], P[..., 1] = c * x - s * yy, s * x + c * yy        # x-y düzleminde dönme
+    P[..., 0] *= np.random.uniform(0.85, 1.15); P[..., 1] *= np.random.uniform(0.85, 1.15)                  # eksen başına ölçek
+    P[..., :2] += np.random.uniform(-0.1, 0.1, 2)                                                            # kayma
+    P += np.random.normal(0, 0.015, P.shape)
+    if np.random.rand() < 0.3:                                                                               # bir eli bir süre düşür (algılama kaybı)
+        el = np.random.choice([1, 2]); b0 = np.random.randint(0, len(W)); u = np.random.randint(3, len(W) // 2)
+        sl = slice(25, 46) if el == 1 else slice(46, 67); dolu[b0:b0 + u, sl] = False
+    W[:, :NOKTA_SUTUN] = (P * dolu).reshape(len(W), -1)
+    n = len(W); f = np.random.uniform(0.7, 1.4); bas = np.random.uniform(0, n - n * f) if f < 1 else 0.0   # hız + yavaşlatmada rastgele başlangıç
+    t = bas + np.arange(n) * f + np.random.normal(0, 0.3, n).cumsum() * 0.2                                 # hafif doğrusal olmayan bükme
+    idx = np.clip(np.sort(t).astype(int), 0, n - 1)
+    return W[idx].astype(np.float32)
+if ARTIRMA == "guclu": arttir = arttir_guclu
+
 class Net(nn.Module):
     def __init__(s, mimari):
         super().__init__()
@@ -104,15 +137,22 @@ def egit(tr, mimari=MIMARI, epoch=EPOCH):
     opt = torch.optim.AdamW(gruplar, LR, weight_decay=1e-3)
     y = Y_ALL; ek_adet = min(int(EK_ADET), len(EK_IDX)) if EK_ADET else len(EK_IDX)
     sayi = np.bincount(np.concatenate([y[tr], y[EK_IDX]]), minlength=K).astype(float) + 1
-    agirlik = torch.tensor((sayi.max() / sayi) ** 0.5, dtype=torch.float32)
+    agirlik = torch.tensor((sayi.max() / sayi) ** {"kok": 0.5, "tam": 1.0, "yok": 0.0}[SINIF_AGIRLIK], dtype=torch.float32)
     kayip = nn.CrossEntropyLoss(weight=agirlik, label_smoothing=0.05)
+    if EK_AGIRLIK != 1:   # ek örneklere ayrı ağırlık: örnek başına kayıp, sınıf ağırlığıyla normalize ağırlıklı ortalama
+        _ka = nn.CrossEntropyLoss(weight=agirlik, label_smoothing=0.05, reduction="none"); _ek = set(EK_IDX.tolist())
+        def kayip(out, yb, b):
+            w = torch.tensor([EK_AGIRLIK if j in _ek else 1.0 for j in b], dtype=torch.float32) * agirlik[yb]
+            return (_ka(out, yb) * w / agirlik[yb]).sum() / w.sum()
+    else:
+        _k0 = kayip; kayip = lambda out, yb, b: _k0(out, yb)
     for ep in range(epoch):
         ek = np.random.choice(EK_IDX, ek_adet, replace=False) if ek_adet < len(EK_IDX) else EK_IDX
         net.train(); p = np.random.permutation(np.concatenate([tr, ek]))
         for i in range(0, len(p), 32):
             b = p[i:i + 32]
             xb = torch.tensor(np.stack([arttir(X[j]) for j in b])); yb = torch.tensor(y[b])
-            opt.zero_grad(); kayip(net(xb), yb).backward(); opt.step()
+            opt.zero_grad(); kayip(net(xb), yb, b).backward(); opt.step()
     return net
 
 @torch.no_grad()
@@ -143,18 +183,31 @@ if __name__ == "__main__":
         sg = sorted(set(S[y == c]))
         if len(sg) >= 2: test_seg |= set(rng.choice(sg, max(1, round(0.25 * len(sg))), replace=False))
     te = np.array([s in test_seg for s in S]); tr_i, te_i = np.where(~te)[0], np.where(te)[0]
-    net = egit(tr_i); sonuc["A_kayit_bazli_gorulen_kisi"] = rapor("A_kayit", y[te_i], tahmin(net, te_i)); print("A", sonuc["A_kayit_bazli_gorulen_kisi"], round(time.time() - t0), "sn", flush=True)
+    if "A" in PROTOKOL:
+        net = egit(tr_i); sonuc["A_kayit_bazli_gorulen_kisi"] = rapor("A_kayit", y[te_i], tahmin(net, te_i)); print("A", sonuc["A_kayit_bazli_gorulen_kisi"], round(time.time() - t0), "sn", flush=True)
+    sonuc.update({"artirma": ARTIRMA, "sinif_agirlik": SINIF_AGIRLIK, "ek_agirlik": EK_AGIRLIK, "protokol": PROTOKOL})
     # B) kişi bazlı (görülmeyen kişi)
-    P = np.zeros((len(y), K)); 
-    for f, (a, b) in enumerate(GroupKFold(4).split(np.zeros(N), y, G)):
-        P[b] = tahmin(egit(a), b); print("fold", f, round(time.time() - t0), "sn", flush=True)
-    sonuc["B_kisi_bazli_gorulmeyen_kisi"] = rapor("B_kisi", y, P)
+    P = np.zeros((len(y), K))
+    if "B" in PROTOKOL:
+        for f, (a, b) in enumerate(GroupKFold(4).split(np.zeros(N), y, G)):
+            P[b] = tahmin(egit(a), b); print("fold", f, round(time.time() - t0), "sn", flush=True)
+        sonuc["B_kisi_bazli_gorulmeyen_kisi"] = rapor("B_kisi", y, P)
     son = None
     if EK_TEST:   # C) dış test (ör. AUTSL'nin görülmeyen kişileri): tüm kendi verimiz + ek veriyle eğitilen model (= demo modeli)
         son = egit(np.arange(N)); sonuc["C_dis_test_gorulmeyen_kisi"] = rapor("C_dis_test", Y_TEST, tahmin(son, TEST_IDX))
         sonuc["ek_test"] = EK_TEST; print("C", sonuc["C_dis_test_gorulmeyen_kisi"], round(time.time() - t0), "sn", flush=True)
+        if EK_TEST_BOZUK:
+            sonuc["C_bozuk_kotu_kosul_gorulmeyen_kisi"] = rapor("C_bozuk", Y_TEST2, tahmin(son, TEST2_IDX)); sonuc["ek_test_bozuk"] = EK_TEST_BOZUK
+            print("C_bozuk", sonuc["C_bozuk_kotu_kosul_gorulmeyen_kisi"], flush=True)
     if TOHUM is not None:   # tohum taraması: yalnızca ölçümleri yaz
+        if MODEL_CIKTI:
+            son = son if son is not None else egit(np.arange(N)); os.makedirs(os.path.dirname(os.path.abspath(MODEL_CIKTI)), exist_ok=True)
+            torch.save({"state": son.state_dict(), "siniflar": SIN, "mimari": MIMARI, "T": X.shape[1], "ozellik": OZELLIK, "sutunlar": OZ_SUTUN[OZELLIK]}, MODEL_CIKTI)
         sonuc["tohum"] = _t; os.makedirs(os.path.join(KOK, "sonuclar", "tohum"), exist_ok=True)
+        if OLASILIK:
+            np.savez(os.path.join(KOK, "sonuclar", "tohum", f"{MIMARI}_{ETIKET}_t{_t}_olasilik.npz"), B=P, yB=y, gB=G, sB=S,
+                     C=tahmin(son, TEST_IDX) if son is not None else np.zeros((0, K)), yC=Y_TEST, siniflar=np.array(SIN),
+                     **({"C2": tahmin(son, TEST2_IDX), "yC2": Y_TEST2} if EK_TEST_BOZUK else {}))
         json.dump(sonuc, open(os.path.join(KOK, "sonuclar", "tohum", f"{MIMARI}_{ETIKET}_t{_t}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("tohum", _t, ETIKET, json.dumps({k: {m: v[m] for m in ("dogruluk", "makro_f1", "sozluk_ifadeleri_dogruluk")} for k, v in sonuc.items() if k[:2] in ("A_", "B_", "C_")})); sys.exit()
     # son model: tüm veriyle (demo için; C çalıştıysa aynı model)

@@ -77,8 +77,9 @@ def vektor_ham(pose, sol_el, sag_el, ek_eller=(), yuz_ham=None, bs_ham=None):
 def isle(video, b, e):
     return isle_yol(os.path.join(VERI, "raw", video + ".mp4"), b, e)
 
-def isle_yol(yol, b=0.0, e=None):
-    """Herhangi bir video dosyası; e=None -> videonun sonuna kadar (AUTSL gibi tek işaretlik klipler)."""
+def isle_yol(yol, b=0.0, e=None, bozma=None):
+    """Herhangi bir video dosyası; e=None -> videonun sonuna kadar (AUTSL gibi tek işaretlik klipler).
+    bozma: isteğe bağlı kare işlevi (BGR -> BGR), MediaPipe'tan önce uygulanır (kötü koşul benzetimi; None = değişiklik yok)."""
     cap = cv2.VideoCapture(yol)
     fps = cap.get(cv2.CAP_PROP_FPS) or 25
     k0 = int(round(b * fps)); k1 = int(round(e * fps)) if e is not None else int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) + 1
@@ -96,6 +97,7 @@ def isle_yol(yol, b=0.0, e=None):
         t = (k - k0) / fps
         if t + 1e-6 < sonraki / HEDEF_FPS: continue     # ızgara zamanına ulaşılmadı
         sonraki = int(np.floor(t * HEDEF_FPS + 1e-6)) + 1
+        if bozma is not None: kare = bozma(kare)
         im = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(kare, cv2.COLOR_BGR2RGB)); ts = int(t * 1000)
         res = m.detect_for_video(im, ts)
         ek = []

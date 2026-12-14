@@ -1,5 +1,5 @@
 {
- "_aciklama": "Yön 2 işaret videoları: AUTSL test bölümü, tek işaretçi (signer39; 12 ifadenin hepsi model tarafından doğru ve emin tanınıyor). Seçim: kod/03_uygulama (DEVIR.txt).",
+ "_aciklama": "Yön 2 işaret videoları: AUTSL test bölümü, tek işaretçi (signer39); her ifade model tarafından doğru ve emin tanınan örnek. Sözlük 3 eklemeleri 14.12.2026 (topluluk modeliyle seçildi).",
  "merhaba": {
   "ornek": "signer39_sample142",
   "kisi": "signer39",
@@ -59,5 +59,65 @@
   "ornek": "signer39_sample21",
   "kisi": "signer39",
   "olasilik": 0.971
+ },
+ "hastane": {
+  "ornek": "signer39_sample602",
+  "kisi": "signer39",
+  "olasilik": 0.962
+ },
+ "eczane": {
+  "ornek": "signer39_sample295",
+  "kisi": "signer39",
+  "olasilik": 0.879
+ },
+ "tuvalet": {
+  "ornek": "signer39_sample332",
+  "kisi": "signer39",
+  "olasilik": 0.984
+ },
+ "acikmak": {
+  "ornek": "signer39_sample12",
+  "kisi": "signer39",
+  "olasilik": 0.977
+ },
+ "yorgun": {
+  "ornek": "signer39_sample313",
+  "kisi": "signer39",
+  "olasilik": 0.984
+ },
+ "beklemek": {
+  "ornek": "signer39_sample632",
+  "kisi": "signer39",
+  "olasilik": 0.983
+ },
+ "anne": {
+  "ornek": "signer39_sample440",
+  "kisi": "signer39",
+  "olasilik": 0.991
+ },
+ "baba": {
+  "ornek": "signer39_sample260",
+  "kisi": "signer39",
+  "olasilik": 0.956
+ },
+ "afiyet_olsun": {
+  "ornek": "signer39_sample112",
+  "kisi": "signer39",
+  "olasilik": 0.961
+ },
+ "memnun_olmak": {
+  "ornek": "signer39_sample192",
+  "kisi": "signer39",
+  "olasilik": 0.974
+ },
+ "nerede": {
+  "ornek": "signer39_sample288",
+  "kisi": "signer39",
+  "olasilik": 0.99
+ },
+ "kaza": {
+  "ornek": "signer39_sample225",
+  "kisi": "signer39",
+  "olasilik": 0.973
  }
 }

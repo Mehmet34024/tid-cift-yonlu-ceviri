@@ -2,61 +2,71 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TİD Çeviri</title>
+<title>İşmar · elin lisanı</title>
 <link rel="stylesheet" href="/src/stil.css">
 </head>
 <body>
-<header>
-  <h1>TİD Çeviri</h1>
+<header class="ust">
+  <a class="marka" href="#" aria-label="İşmar, elin lisanı"><svg class="logoSvg" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 34 L12 22 L10 10"/><path d="M20 34 L18 18 L18 5"/><path d="M20 34 L24 18 L26 6"/><path d="M20 34 L28 21 L32 11"/><path d="M20 34 L9 27 L4 24"/></g><g fill="currentColor"><circle cx="20" cy="34" r="3"/><circle cx="10" cy="10" r="2.4"/><circle cx="18" cy="5" r="2.4"/><circle cx="26" cy="6" r="2.4"/><circle cx="32" cy="11" r="2.4"/><circle cx="4" cy="24" r="2.4"/></g></svg><span class="markaAd"><b>İşmar</b><small>elin lisanı · TİD <i class="ok2">↔</i> Türkçe</small></span></a>
   <nav class="sekmeler" role="tablist">
     <button id="sekme1" class="sekme etkin" role="tab" aria-selected="true">İşaret → Türkçe</button>
     <button id="sekme2" class="sekme" role="tab" aria-selected="false">Ses / Metin → İşaret</button>
   </nav>
-  <span id="durum">Hazırlanıyor…</span>
+  <span id="durum" class="durum">Hazırlanıyor…</span>
 </header>
+
 <div id="yon1">
-<main>
-  <section class="kamera">
+<section class="kahraman">
+  <p class="etiket">01 · İşaret → Türkçe</p>
+  <h1>İşareti <mark>kaydedin</mark>,<br>cümle <mark>olsun</mark>.</h1>
+  <p class="giris">Kameraya bir işaret yapın, en olası üç tahminden doğru olanı seçin. Onayladığınız ifadeler Türkçe cümleye dönüşür ve seslendirilir.</p>
+  <a class="testBaglanti" href="#sahip">Test bölümü <span class="ok">↓</span></a>
+</section>
+<main class="izgara">
+  <section class="pano">
+    <p class="etiket">01 · Kamera</p>
     <div class="sahne"><video id="video" autoplay muted playsinline></video><canvas id="cizim"></canvas><div id="kayitIsaret" hidden>● KAYIT</div></div>
     <div class="kontrol">
-      <button id="kayit" disabled>Başlat</button>
-      <span class="ipucu">Boşluk tuşu: başlat / bitir · en fazla 8 sn</span>
+      <button id="kayit" disabled>Başlat <span class="ok">→</span></button>
+      <span class="ipucu kod">boşluk: başlat / bitir · en fazla 8 sn</span>
     </div>
     <p class="not">Görüntü bilgisayardan çıkmaz; sunucuya yalnızca eklem noktası sayıları gider.</p>
   </section>
-  <section class="sonuc">
-    <h2>En olası 3 tahmin</h2>
+  <section class="pano">
+    <p class="etiket">02 · En olası 3 tahmin</p>
     <div id="kartlar" class="kartlar"><p class="bos">Bir işaret kaydedin.</p></div>
-    <p id="olcum" class="olcum"></p>
-    <h2>Onaylanan ifadeler</h2>
+    <p id="olcum" class="olcum kod"></p>
+    <p class="etiket">03 · Onaylanan ifadeler</p>
     <div id="liste" class="liste"><p class="bos">Henüz yok. Doğru tahmine tıklayın.</p></div>
-    <h2>Cümle</h2>
+    <p class="etiket">04 · Cümle</p>
     <p id="cumle" class="cumle">—</p>
     <div class="kontrol">
-      <button id="seslendir" disabled>Seslendir</button>
+      <button id="seslendir" disabled>Seslendir <span class="ok">→</span></button>
       <button id="temizle" class="ikincil">Listeyi temizle</button>
       <span id="sesDurum" class="ipucu"></span>
     </div>
   </section>
 </main>
-<section id="sahip" class="sahip">
-  <h2>Proje sahibi test bölümü <span class="ipucu">· kamerasız: kelime seç, veri setinden örnek dene</span></h2>
+<section id="sahip" class="sahip pano">
+  <p class="etiket">Proje sahibi · test bölümü</p>
+  <h2>Kamerasız <mark>deneme</mark>.</h2>
+  <p class="ipucu">Kelime seçin, eğitimde hiç görülmemiş kişilerden bir örnek deneyin.</p>
   <form id="girisForm" class="satir">
     <input id="kullanici" name="username" placeholder="Kullanıcı adı" autocomplete="username" required>
     <input id="sifre" name="password" type="password" placeholder="Şifre" autocomplete="current-password" required>
-    <button type="submit">Giriş</button>
+    <button type="submit">Giriş <span class="ok">→</span></button>
     <span id="girisDurum" class="ipucu"></span>
   </form>
   <div id="testPanel" hidden>
     <div class="satir">
       <select id="kelime"></select>
-      <button id="dene">Veri setinden dene</button>
+      <button id="dene">Veri setinden dene <span class="ok">→</span></button>
       <button id="cikis" class="ikincil">Çıkış</button>
-      <span id="sayac" class="ipucu"></span>
+      <span id="sayac" class="ipucu kod"></span>
     </div>
     <div class="satir kayitSatir">
       <label><input type="checkbox" id="kayitAcik"> Onayladığım <b>kamera</b> kayıtlarını kaydet <span class="ipucu">(yalnızca nokta dizisi, görüntü yok; yerel, modele katılmaz)</span></label>
-      <span id="kayitSayac" class="ipucu"></span>
+      <span id="kayitSayac" class="ipucu kod"></span>
       <button id="kayitGeriAl" class="ikincil kucuk">Son kaydı sil</button>
     </div>
     <div id="eksikSatir" class="satir" hidden>
@@ -72,33 +82,55 @@
   </div>
 </section>
 </div>
+
 <div id="yon2" hidden>
-<main class="yon2">
-  <section>
-    <h2>Söyleyin ya da yazın</h2>
+<section class="kahraman">
+  <p class="etiket">02 · Ses / Metin → İşaret</p>
+  <h1>Söyleyin, <mark>işarete</mark><br>dönüşsün.</h1>
+  <p class="giris">Konuşun ya da yazın. Sözlükteki ifadeler işaret videosu ve iskelet animasyonu olarak sırayla oynatılır.</p>
+</section>
+<main class="izgara yon2">
+  <section class="pano">
+    <p class="etiket">01 · Söyleyin ya da yazın</p>
     <textarea id="girdi" rows="3" placeholder="Örn: Merhaba, hastayım. Doktora ihtiyacım var."></textarea>
     <div class="kontrol">
       <button id="konus" class="ikincil" title="Basın, konuşun, bitince tekrar basın (en çok 15 sn). Tanınan metni düzeltebilirsiniz.">🎤 Konuş</button>
-      <button id="cevir">İşarete çevir</button>
-      <span id="y2Durum" class="ipucu"></span>
+      <button id="cevir">İşarete çevir <span class="ok">→</span></button>
+      <span id="y2Durum" class="ipucu kod"></span>
     </div>
-    <h2>Eşleşen ifadeler</h2>
+    <p class="etiket">02 · Eşleşen ifadeler</p>
     <div id="parcalar" class="liste"><p class="bos">Metni girip “İşarete çevir”e basın. Sözlükte olmayan kelimeler yazı olarak kalır.</p></div>
-    <p class="ipucu">Sözlük: merhaba, teşekkür ederim, özür dilerim, evet, hayır, hasta, doktor, yardım, tamam, hoşça kal, geçmiş olsun, ilaç.</p>
-  </section>
-  <section>
-    <h2>İşaret</h2>
-    <div class="oynatici">
-      <video id="isaretVideo" muted playsinline></video>
-      <div id="yaziKart" class="yaziKart" hidden></div>
-      <p id="suanki" class="suanki">—</p>
+    <p class="etiket">Sözlük</p>
+    <div class="sozluk">
+      <span>merhaba</span><span>teşekkür ederim</span><span>özür dilerim</span><span>evet</span><span>hayır</span><span>hasta</span>
+      <span>doktor</span><span>yardım</span><span>tamam</span><span>hoşça kal</span><span>geçmiş olsun</span><span>ilaç</span>
+      <span>hastane</span><span>eczane</span><span>tuvalet</span><span>acıkmak</span><span>yorgun</span><span>beklemek</span>
+      <span>anne</span><span>baba</span><span>afiyet olsun</span><span>memnun olmak</span><span>nerede</span><span>kaza</span>
     </div>
-    <canvas id="iskelet" width="360" height="300"></canvas>
+  </section>
+  <section class="pano">
+    <p class="etiket">03 · İşaret</p>
+    <div class="ikili">
+      <figure>
+        <div class="oynatici">
+          <video id="isaretVideo" muted playsinline></video>
+          <div id="yaziKart" class="yaziKart" hidden></div>
+          <p id="suanki" class="suanki">—</p>
+        </div>
+        <figcaption class="kod">Gerçek işaret</figcaption>
+      </figure>
+      <figure>
+        <canvas id="iskelet" width="400" height="400"></canvas>
+        <figcaption class="kod">İskelet · aynı videodan</figcaption>
+      </figure>
+    </div>
     <div class="kontrol"><button id="tekrar" class="ikincil" disabled>Baştan oynat</button>
-      <span class="ipucu">Video: AUTSL veri seti (tek işaretçi, yerel ve ders amaçlı) · altında aynı videodan çıkarılan iskelet</span></div>
+      <span class="ipucu">Video: AUTSL veri seti (tek işaretçi, yerel ve ders amaçlı) · yanında aynı videodan çıkarılan iskelet</span></div>
   </section>
 </main>
 </div>
+
+<footer class="alt kod">İşmar · elin lisanı · TİD çift yönlü çeviri · internetsiz, yerel · görüntü bilgisayardan çıkmaz</footer>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
