@@ -29,6 +29,7 @@ body {
 .logoSvg { width: 34px; height: 34px; color: var(--vurgu); }
 .markaAd { display: flex; flex-direction: column; line-height: 1.05; }
 .markaAd b { font: 800 21px var(--baslik); letter-spacing: -.03em; }
+.hatCizgi { width: 78px; height: 17px; margin: -3px 0 0 -2px; fill: var(--kehribar); display: block; }   /* hat (kamış kalem) darbesi: kehribar, "kaydedin/olsun" vurgusuyla aynı renk */
 .markaAd small { font: 500 10.5px var(--mono); letter-spacing: .04em; color: var(--gri); margin-top: 3px; white-space: nowrap; }
 .markaAd small .ok2 { font: 600 12px var(--sans); font-style: normal; }
 .durum { justify-self: end; font: 12px var(--mono); color: var(--gri); display: flex; align-items: center; gap: 8px; }

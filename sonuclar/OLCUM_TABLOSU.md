@@ -78,6 +78,9 @@ Ses tanıma: faster-whisper small, CPU int8, Türkçe, VAD açık, `temperature=
   - Cümle başına SNR ile hata birebir ilişkili değil: SNR 12 dB'deki 1. ve 4. cümle tam doğru, 21 dB'deki 9. cümle 4/5 hatalı. Arka plandaki konuşmanın o anki içeriği de etkili.
   - Anlamı: gürültüde **metin onay adımı şart**; kullanıcı yanlış metni düzeltmeden işaret oynatılmamalı.
 
+### Whisper iş parçacığı ayarı (14.12.2026)
+Canlı denemede 5,6 sn'lik seste tanıma 5,9 sn sürdü (hedef < 4 sn). Neden: varsayılan ayarda Whisper işlemcinin az çekirdeğini kullanıyor ve süre çok oynuyor. 8 iş parçacığıyla aynı 5,5 sn'lik ses **1,4–1,6 sn**'de tanındı (önce 3,4–5,0 sn). İş parçacığı sayısı çıktıyı değiştirmez: 11 klipte WER ve sözlük isabeti birebir aynı.
+
 ### Whisper yeniden çözme ayarı (temperature fallback)
 Whisper çıktıdan emin olmadığında (düşük olasılık veya kendini tekrar eden metin) aynı sesi daha yüksek "sıcaklıkla" 5 kata kadar yeniden çözüyor; her deneme süreyi uzatıyor. Ağır gürültü turundaki 5 sn'lik kayıtların muhtemel nedeni buydu; ses saklanmadığı için o kayıtlarda doğrulanamadı.
 Ölçüm: aynı 10 TTS cümlesi × 5 sentetik gürültü koşulu × 4 ayar (`kod/04_degerlendirme/sicaklik_karsilastir.py` → `whisper_sicaklik_karsilastirma.json`). "Kalabalık" = arkada 3 başka cümle konuşuyor.

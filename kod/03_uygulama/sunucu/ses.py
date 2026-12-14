@@ -8,6 +8,7 @@ VERI = os.environ.get("TID_VERI", r"C:\TID_proje")
 MODEL_YOLU = os.path.join(VERI, "modeller", "whisper-small")
 EN_FAZLA_BAYT = 5 * 1024 * 1024      # ~15 sn opus 100 KB civarı; sınır kötüye kullanıma karşı
 EN_FAZLA_SN = 30.0
+CPU_IS_PARCACIGI = int(os.environ.get("TID_WHISPER_THREADS", min(8, os.cpu_count() or 4)))
 
 
 def sese_cevir(veri: bytes):
@@ -35,8 +36,9 @@ class SesTanima:
     def __init__(self, yol=MODEL_YOLU):
         from faster_whisper import WhisperModel
         t0 = time.perf_counter()
-        # cpu_threads=0 -> ctranslate2 varsayılanı (fiziksel çekirdek sayısı)
-        self.model = WhisperModel(yol, device="cpu", compute_type="int8")
+        # cpu_threads: varsayılan (0) bu makinede az çekirdek kullanıyor ve süre çok oynuyordu (5 sn'lik cümlede 1,1-4,6 sn).
+        # 8 iş parçacığıyla 1,3-1,5 sn'de sabit; çıktı metni aynı (WER/sözlük isabeti birebir). Ölçüm 14.12.2026, DEVIR.txt.
+        self.model = WhisperModel(yol, device="cpu", compute_type="int8", cpu_threads=CPU_IS_PARCACIGI)
         self.kilit = threading.Lock()   # tek model örneği; eşzamanlı istekler sıraya girer
         self.yukleme_ms = round((time.perf_counter() - t0) * 1000)
 
